@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add('boot');setTimeout(function(){document.documentElement.classList.remove('boot')},3000)</script>
 <title>같은 유학, 다른 속도</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
@@ -12,7 +13,7 @@
    COLOUR+TYPE: 종이빛 바탕 + 장마다 다른 전면 색띠, 나라 4색 고정; Black Han Sans / Noto Sans KR / Gaegu(손글씨 주석)
    LAYOUT: 비대칭 큰 제목, 고정 그래픽 + 흐르는 글 카드, 틀 없는 차트 */
 :root{color-scheme:light dark;
---bg:light-dark(#fbf7f1,#14161c);--card:light-dark(#ffffff,#1c1f27);--ink:light-dark(#1d1b19,#f1ede6);--mute:light-dark(#6b645c,#a29c93);--line:light-dark(#e6ded3,#2c303a);--track:light-dark(#efe5d8,#262a34);
+--bg:light-dark(#fbf7f1,#14161c);--card:light-dark(#ffffff,#1c1f27);--ink:light-dark(#1d1b19,#f1ede6);--mute:light-dark(#57504a,#ada79e);--line:light-dark(#e6ded3,#2c303a);--track:light-dark(#efe5d8,#262a34);
 --vn:light-dark(#C8462F,#F06A4E);--mn:light-dark(#2F6FDB,#5B8CF0);--cn:light-dark(#B07D00,#D29E1E);--np:light-dark(#1E8F5E,#2FB07A);--etc:light-dark(#8a8178,#8f8a84);--all:light-dark(#3b3631,#d8d2c9);
 --s1:light-dark(#efe3d3,#2a2c33);--s2:light-dark(#dcc3a4,#4a4035);--s3:light-dark(#bf9366,#7a6040);--s4:light-dark(#8f6438,#b08752);--s5:light-dark(#5a3c20,#e2b87f);
 --road:light-dark(#2a2622,#e9e2d6);
@@ -27,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--ff);ove
 h1,h2,h3{font-family:var(--df);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
 html.nk h1,html.nk h2,html.nk h3,html.nk .big,html.nk .statement,html.nk .chnum,html.nk .race .x{font-family:var(--ff);font-weight:800;letter-spacing:-.02em}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--mn);outline-offset:2px}
-.src{font-size:12.5px;color:var(--mute);margin:12px 0 0;line-height:1.5}
+.src{font-size:12.5px;color:var(--mute);margin:12px 0 0;line-height:1.5;max-width:56ch}
 
 /* layout: road lane on the left on narrow screens */
 main{position:relative}
@@ -52,7 +53,7 @@ main{position:relative}
 #roadLine{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-opacity:.9}
 .night #road{}
 #runners circle{stroke:var(--bg);stroke-width:2.5}
-#runners text{font:700 11.5px var(--ff);fill:#1d1b19;paint-order:stroke;stroke:#fbf7f1;stroke-width:4px;stroke-linejoin:round}#runners circle{stroke:#fff}
+#runners text{font:700 12px var(--ff);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}#runners circle{stroke:#fff}
 #stations circle{fill:#000;stroke:#fff;stroke-width:3}
 #stations text{font:700 16px var(--hf);fill:var(--road)}
 
@@ -72,7 +73,7 @@ main{position:relative}
 .runner i{display:block;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
 .runner .x{font-family:var(--df);font-size:clamp(20px,2.6vw,30px);line-height:1;color:var(--ink)}
 .runner.flip{flex-direction:row-reverse;transform:translate(calc(-100% + 22px),-50%)}
-.ticks{position:relative;height:22px;margin-left:calc(9.5em + 14px);font-size:11px;color:var(--mute)}
+.ticks{position:relative;height:22px;margin-left:calc(9.5em + 14px);font-size:12px;color:var(--mute)}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 @media (max-width:640px){.lane{grid-template-columns:minmax(0,6em) minmax(0,1fr);gap:8px}.ticks{margin-left:calc(6em + 8px)}}
 .racebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}.racebar .src{margin:0;flex:1 1 280px}
@@ -160,7 +161,8 @@ main{position:relative}
 .chips::-webkit-scrollbar{display:none}
 .chip{font-size:12.5px;padding:4px 10px;border-radius:99px;color:var(--mute);text-decoration:none;white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--bg)}
-@media (max-width:860px){.chips{display:none}}
+@media (max-width:860px){.chips{margin-right:0;flex:none}.chip:not(.on){display:none}.chip.on{font-size:12px}.brand{margin-right:auto}}
+@media (max-width:420px){.brand{font-size:14px}}
 
 /* ---- more bands ---- */
 .slate{--band:light-dark(#e2e8ee,#171d26);background:var(--band)}
@@ -222,17 +224,27 @@ html.nk .cbig{font-family:var(--ff);font-weight:800}
 .recap b{display:block;font-family:var(--df);font-weight:400;font-size:clamp(32px,4.2vw,52px);line-height:1.05}html.nk .recap b{font-family:var(--ff);font-weight:800}
 .recap span{font-size:14px;color:var(--mute)}
 .cta{display:inline-block;background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 24px;font-weight:700;text-decoration:none;margin:10px 0 20px}
-details{border-top:1px solid var(--line);padding-top:12px;font-size:14px}summary{cursor:pointer;font-weight:700}details li{margin:6px 0;color:var(--mute)}
+details{border-top:1px solid var(--line);padding-top:12px;font-size:14px}summary{cursor:pointer;font-weight:700}details li{margin:6px 0;color:var(--mute);max-width:56ch}
 footer{font-size:13px;color:var(--mute);margin-top:24px}
 #fork path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round}
 #forkLabels text{font:700 clamp(12px,1.3vw,15px) var(--ff);fill:var(--ink)}
 #forkLabels .pc{font-weight:400;fill:var(--mute)}
+
+/* boot: keep content hidden until text is filled (prevents layout shift) */
+html.boot .top,html.boot main{visibility:hidden}
+.meta{font-size:15px;color:var(--mute);max-width:40em;margin:-18px 0 34px}
+.meta a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.legend i.dia{transform:rotate(45deg) scale(.82);border-radius:1px}
+.legend i.dot{border-radius:50%}
+.legend .hint,.hint{font-style:normal;color:var(--mute)}
+.dc,.bhit,#mapsvg path.c[data-iso]:not([data-iso=""]),#mapsvg circle[data-iso],#sk path.rb{cursor:pointer}
+#bump{position:relative}
 </style>
 </head>
 <body>
 <nav class="top" aria-label="nav"><div class="in">
   <b class="brand" data-i="brand"></b>
-  <div class="chips"><a class="chip" href="#s0" data-i="nav0"></a><a class="chip" href="#s1" data-i="nav1"></a><a class="chip" href="#ch1" data-i="nav2"></a><a class="chip" href="#ch2" data-i="nav3"></a><a class="chip" href="#ch3" data-i="nav4"></a><a class="chip" href="#ch4" data-i="nav5"></a><a class="chip" href="#end" data-i="nav6"></a></div>
+  <div class="chips"><a class="chip" href="#s0" data-i="nav0"></a><a class="chip" href="#s1" data-i="nav1"></a><a class="chip" href="#ch1" data-i="nav2"></a><a class="chip" href="#ch2" data-i="nav3"></a><a class="chip" href="#ch3" data-i="nav4"></a><a class="chip" href="#ch4" data-i="nav5"></a><a class="chip" href="#end" data-i="nav6"></a><a class="chip mlink" href="#methods" data-i="details"></a></div>
   <div class="lsw" role="group" aria-label="Language"><button data-l="ko" lang="ko">한국어</button><button data-l="en" lang="en">EN</button></div>
 </div><div class="prog" id="prog"></div></nav>
 
@@ -244,6 +256,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px}
     <p class="kick" data-i="kick"></p>
     <h1 class="mega"><span class="l1" data-p="h1a"></span><span class="l2" data-p="h1b"></span></h1>
     <p class="lead" id="lead"></p>
+    <p class="meta"><span data-p="meta_line"></span> <a href="#methods" data-p="meta_link"></a></p>
     <div class="race" id="race" role="img"></div>
     <div class="racebar"><button class="btn" id="replay" data-i="replay"></button><span class="src"><span data-i="race_note"></span> <span data-i="src_moj"></span></span></div>
     <p class="cue" data-p="cue"></p>
@@ -269,7 +282,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px}
   <div class="in split">
     <div class="splitT"><h3 class="h3" data-p="bump_h"></h3><p id="bump_p"></p>
       <ol class="top10" id="top10"></ol></div>
-    <div class="fig" id="bump"><svg id="bumpsvg" role="img"></svg></div>
+    <div><div class="fig" id="bump"><svg id="bumpsvg" role="img"></svg><div class="tip" id="tipb"></div></div><p class="small hint" data-p="tap_hint"></p></div>
   </div>
   <div class="in"><p class="src"><span data-i="src_moj"></span>. <span data-i="s1_note"></span></p></div>
 </section>
@@ -330,7 +343,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px}
     </div>
   </div>
   <div class="in">
-    <div class="lk2"><h3 class="h4" data-i="lik_t"></h3><p class="small" data-i="lik_s"></p><div id="lik"></div><div class="legend" id="liklg"></div></div>
+    <div class="lk2"><h3 class="h4" data-p="lik_tk"></h3><p class="small"><span data-i="lik_t"></span> · <span data-i="lik_s"></span></p><div id="lik"></div><div class="legend" id="liklg"></div></div>
     <p class="src" data-i="src_c3"></p>
     <p class="statement" data-i="ins3_t"></p><p class="stmt-b" data-i="ins3_b"></p></div>
 </section>
@@ -351,11 +364,11 @@ footer{font-size:13px;color:var(--mute);margin-top:24px}
   </div>
   <div class="in">
     <div class="grid2">
-      <div><h3 class="h4" data-i="why_t"></h3><p class="small" data-i="why_s"></p><div id="why"></div></div>
-      <div><h3 class="h4" data-i="emp_t"></h3><p class="small" data-i="emp_s"></p><div id="emp"></div><p class="src" data-i="emp_note"></p></div>
+      <div><h3 class="h4" id="why_tk"></h3><p class="small" data-i="why_s"></p><div id="why"></div></div>
+      <div><h3 class="h4" id="emp_tk"></h3><p class="small"><span data-i="emp_t"></span> · <span data-i="emp_s"></span></p><div id="emp"></div><p class="src" data-i="emp_note"></p></div>
     </div>
     <p class="src" data-i="src_c4"></p>
-    <div class="people"><h3 class="h4"><span data-p="ours"></span> · <span id="vn"></span></h3><div class="cols" id="cols"></div><p id="pinfo" aria-live="polite"></p><p class="small" data-i="v4_txt"></p></div>
+    <div class="people"><h3 class="h4" data-p="ppl_tk"></h3><p class="small"><span data-p="ours"></span> · <span id="vn"></span> · <span data-p="ppl_hint"></span></p><div class="cols" id="cols"></div><p id="pinfo" aria-live="polite"></p><p class="small" data-i="v4_txt"></p></div>
     <p class="statement" id="ins4"></p><p class="stmt-b" data-i="ins4_b"></p></div>
 </section>
 
@@ -372,7 +385,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px}
   </div>
   <p class="stmt-b" data-i="end_close"></p>
   <p><a class="cta" id="cta" href="https://brao2702.github.io/why-korea-survey/" data-i="cta"></a></p>
-  <details><summary data-i="details"></summary><ul><li data-i="m1"></li><li data-i="m2"></li><li data-i="m3"></li><li data-i="m4"></li><li data-i="m5"></li></ul></details>
+  <details id="methods"><summary data-i="details"></summary><ul><li data-i="m1"></li><li data-i="m2"></li><li data-i="m3"></li><li data-i="m4"></li><li data-i="m5"></li></ul></details>
   <footer data-i="foot"></footer>
 </div></section>
 </main>
@@ -442,7 +455,17 @@ footer{font-size:13px;color:var(--mute);margin-top:24px}
 "ours": "우리 설문",
 "ins4": "<mark style=\"--c:var(--vn)\">베트남<\/mark> 유학생 10명 중 8명은 한국에 남고, <mark style=\"--c:var(--cn)\">중국<\/mark> 유학생은 절반 이상이 돌아갑니다.",
 "fork_note": "갈림길에서 각 주자는 자기 묶음이 가장 많이 고른 길로 갑니다. 네팔과 몽골은 ‘기타’ 묶음입니다.",
-"sv8": "우리 설문 · {n}명 · 평균 만족도 (1~5)"
+"sv8": "우리 설문 · {n}명 · 평균 만족도 (1~5)",
+"meta_line": "법무부·KOSIS 공식 통계를 중심으로, 한국에 있는 유학생 11명에게 직접 물은 설문(2026.11.13~12.7)을 곁들였습니다.",
+"meta_link": "데이터와 방법 →",
+"dot_hint": "점을 누르면 값이 보입니다",
+"tap_hint": "점을 누르면 그해 순위와 인원이 보입니다.",
+"bump_tip": "{y}년 {r}위 · {v}명",
+"lik_tk": "다니는 대학에 만족하는 비율은 네 묶음 모두 80%가 넘습니다",
+"why_tk": "돌아가는 이유 1위: 중국은 ‘가족·친구’({cn}%), 베트남은 ‘본국의 좋은 일자리’({vn}%)",
+"emp_tk": "한국에서 일자리를 얻은 졸업생은 베트남이 가장 많습니다 ({n}명)",
+"ppl_tk": "우리 응답자 11명 중 ‘본국으로 귀국’을 고른 사람은 없었습니다",
+"ppl_hint": "사람을 누르면 응답이 보입니다"
 },
 "en": {
 "doc_title": "Same Study, Different Speeds",
@@ -505,7 +528,17 @@ footer{font-size:13px;color:var(--mute);margin-top:24px}
 "ours": "Our survey",
 "ins4": "Eight in ten <mark style=\"--c:var(--vn)\">Vietnamese<\/mark> students stay in Korea; more than half of <mark style=\"--c:var(--cn)\">Chinese<\/mark> students go home.",
 "fork_note": "At the fork each runner takes the road its group chose most. Nepal and Mongolia belong to “Others”.",
-"sv8": "Our survey · {n} people · mean satisfaction (1–5)"
+"sv8": "Our survey · {n} people · mean satisfaction (1–5)",
+"meta_line": "Built on official statistics from the Ministry of Justice and KOSIS, with our own survey of 11 international students in Korea (13 Nov–7 Dec 2026).",
+"meta_link": "Data and methods →",
+"dot_hint": "Tap a dot to see its value",
+"tap_hint": "Tap a dot to see that year’s rank and count.",
+"bump_tip": "{y}: #{r} · {v}",
+"lik_tk": "In every group more than 80% are satisfied with their university",
+"why_tk": "Top reason to go home: family for China ({cn}%), good jobs back home for Vietnam ({vn}%)",
+"emp_tk": "Vietnam has the most graduates employed in Korea ({n})",
+"ppl_tk": "None of our 11 respondents chose to go home",
+"ppl_hint": "tap a person to see the answer"
 }
 }</script>
 <script>{
@@ -643,13 +676,14 @@ const drawBump=()=>{const W=bbox.clientWidth;if(!W)return;const H=W<500?300:340,
   const X=i=>L0+i*(W-L0-R)/(n-1),Yr=r=>Tp+(r-1)*(H-Tp-Bt)/(maxR-1);
   let o=YRS.map((y,i)=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${W<500&&i%2?'':y}</text>`).join('');
   top8.slice().reverse().forEach((c,ci)=>{const k=fk(c),col=k?`var(--${k})`:'var(--etc)',pts=rank.map((r,i)=>[X(i),Yr(r[c.ko])]),nm=rn(c);
-    o+=`<polyline style="--d:${ci*70}ms" points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${k?3.5:2}" stroke-opacity="${k?1:.55}" stroke-linejoin="round"/>`+pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${k?5:3.5}" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${esc(nm)} ${YRS[i]}: ${rank[i][c.ko]} (${f(c.t[i])})</title></circle>`).join('')
-      +`<text x="${X(n-1)+10}" y="${Yr(rank[n-1][c.ko])+4}" font-size="${W<500?11:12.5}" font-weight="${k?700:400}" fill="var(--ink)">${esc(W<500&&nm.length>10?nm.slice(0,9)+'…':nm)}</text>`;});
+    o+=`<polyline style="--d:${ci*70}ms" points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${k?3.5:2}" stroke-opacity="${k?1:.55}" stroke-linejoin="round"/>`+pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${k?5:3.5}" fill="${col}" stroke="var(--bg)" stroke-width="2" class="bpt" data-b="${esc(nm)}|${YRS[i]}|${rank[i][c.ko]}|${f(c.t[i])}"/><circle cx="${x}" cy="${y}" r="12" fill="transparent" class="bhit" data-b="${esc(nm)}|${YRS[i]}|${rank[i][c.ko]}|${f(c.t[i])}"/>`).join('')
+      +`<text x="${X(n-1)+10}" y="${Yr(rank[n-1][c.ko])+4}" font-size="${W<500?12:12.5}" font-weight="${k?700:400}" fill="var(--ink)">${esc(W<500&&nm.length>9?nm.slice(0,8)+'…':nm)}</text>`;});
   const np=by('네팔'),mn=by('몽골');
   const bx=X(n-1),bt=Yr(4),bb2=Yr(5);o+=`<g class="handg on"><path d="M${bx+5},${bt+2} q6,0 6,6 v${bb2-bt-12} q0,6 -6,6" style="fill:none;stroke:var(--ink);stroke-width:1.6"/><path d="M${bx-40},${H+14} Q${bx-6},${H+12} ${bx+9},${(bt+bb2)/2+4}" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round"/><text class="hand" x="${W<500?L0:bx-46}" y="${H+24}" font-size="${W<500?16:19}" text-anchor="${W<500?'start':'end'}">${esc(p('hand_bump',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])}))}</text></g>`;
   bsvg.setAttribute('viewBox',`0 0 ${W} ${H+30}`);bsvg.innerHTML=o;bsvg.setAttribute('aria-label',p('bump_h'));
   bsvg.querySelectorAll('polyline').forEach(q=>{const l=q.getTotalLength();q.style.strokeDasharray=l;q.style.strokeDashoffset=bumpSeen||RM?0:l;});};
 new ResizeObserver(drawBump).observe(bbox);
+bindTip(bsvg,$('tipb'),bbox,el=>{const d=el.dataset&&el.dataset.b;if(!d)return '';const [n,y,r,v]=d.split('|');return `<b>${n}</b><br>${esc(p('bump_tip',{y,r,v}))}`;});
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){bumpSeen=true;bsvg.querySelectorAll('polyline').forEach(q=>q.style.strokeDashoffset=0);o.disconnect();}}),{threshold:.3}).observe(bbox);
 const buildTop=()=>{$('top10').innerHTML=C.slice(0,10).map((c,i)=>`<li><b style="color:var(--${fk(c)||'mute'})">${i+1}</b><span>${esc(rn(c))} <small>×${x2(mult(c))}</small></span><span class="v">${f(c.t[5])}</span></li>`).join('');
   const np=by('네팔'),mn=by('몽골');$('bump_p').textContent=p('bump_p',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])});};
@@ -667,22 +701,23 @@ const drawDots=()=>{const W=d1b.clientWidth;if(!W)return;const nar=W<560,lw=nar?
     o+=ln.map((s,j)=>`<text x="0" y="${y+4+(ln.length>1?(j?9:-7):0)}" font-size="${nar?12:14}" fill="var(--ink)">${esc(s)}</text>`).join('');
     o+=`<line class="span" data-i="${i}" x1="${X(Math.min(r.cn,r.vn,r.etc))}" x2="${X(Math.max(r.cn,r.vn,r.etc))}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-width="2" stroke-opacity=".45"/>`;
     o+=`<line x1="${X(r.all)}" x2="${X(r.all)}" y1="${y-13}" y2="${y+13}" stroke="var(--ink)" stroke-width="2.5"/>`;
-    GRP.forEach(g=>{o+=`<circle class="dc" data-g="${g}" data-i="${i}" data-x="${X(r[g])}" data-x0="${X(r.all)}" cx="0" cy="0" r="8" fill="var(--${g})" stroke="var(--band,var(--bg))" stroke-width="2" style="transform:translate(${X(r.all)}px,${y}px)" tabindex="0" aria-label="${esc(lab)}: ${esc(g==='etc'?t('g_etc_l'):RN.of(g.toUpperCase()))} ${r[g]}%" data-t="${esc(lab)}|${esc(g==='etc'?t('g_etc_l'):RN.of(g.toUpperCase()))}|${r[g]}" data-y="${y}"/>`;});});
-  const a=(id,i,g,dx,dy,txt)=>{const r=DATA1[i],x=X(g==='all'?r.all:r[g]),y=i*rh+rh/2;if(x+dx>W*.62)dx=-Math.abs(dx);const tx=x+dx,ty=y+dy;return `<g class="handg" id="${id}"><path d="M${tx},${ty+(dy<0?6:-16)} Q${x+dx*.2},${ty} ${x+(dx<0?-10:10)},${y+(dy<0?-8:8)}"/><text class="hand" x="${tx}" y="${ty}" font-size="${nar?16:19}" text-anchor="${dx<0?'end':'start'}">${esc(txt)}</text></g>`;};
+    GRP.forEach(g=>{o+=`<${g==='cn'?'rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5"':'circle cx="0" cy="0" r="8"'} class="dc" data-g="${g}" data-i="${i}" data-x="${X(r[g])}" data-x0="${X(r.all)}" fill="var(--${g})" stroke="var(--band,var(--bg))" stroke-width="2" style="transform:${dtf(X(r.all),y,g,1)}" tabindex="0" aria-label="${esc(lab)}: ${esc(g==='etc'?t('g_etc_l'):RN.of(g.toUpperCase()))} ${r[g]}%" data-t="${esc(lab)}|${esc(g==='etc'?t('g_etc_l'):RN.of(g.toUpperCase()))}|${r[g]}" data-y="${y}"/>`;});});
+  const a=(id,i,g,dx,dy,txt)=>{const r=DATA1[i],x=X(g==='all'?r.all:r[g]),y=i*rh+rh/2;if(x+dx>W*.62)dx=-Math.abs(dx);let tx=x+dx,anc=dx<0?'end':'start';if(nar&&dy>0){tx=W-2;anc='end';}const ty=y+dy;return `<g class="handg" id="${id}"><path d="M${nar&&dy>0?x+6:tx},${ty+(dy<0?6:-16)} Q${x+dx*.2},${ty-8} ${x+(dx<0?-10:10)},${y+(dy<0?-8:8)}"/><text class="hand" x="${tx}" y="${ty}" font-size="${nar?16:19}" text-anchor="${anc}">${esc(txt)}</text></g>`;};
   o+=a('a_all',0,'all',nar?-8:-30,nar?-12:-14,p('hand_all',{v:DATA1[0].all}));
   o+=a('a_cn',1,'cn',nar?14:40,nar?64:74,p('hand_cn1'));
   o+=a('a_vn',2,'vn',nar?20:44,nar?38:40,p('hand_vn1',{v:DATA1[2].vn}));
   o+=`</g>`;
   // survey layer
-  const mxp=Q5[0][1],bw=W-lw-60;o+=`<g class="dlay" id="dl2" style="opacity:0">`+`<text x="0" y="-8" font-size="13" fill="var(--mute)">${esc(p('sv_title',{n:S.length}))}</text>`
+  const mxp=Q5[0][1],bw=W-lw-60;o+=`<g class="dlay" id="dl2" style="opacity:0">`+`<text x="0" y="-8" font-size="13" font-weight="700" fill="var(--ink)">${esc(p('sv_title',{n:S.length}))}</text>`
     +Q5.map(([k,v],i)=>{const y=34+i*((H-50)/Q5.length),bh=Math.min(20,(H-50)/Q5.length-8);const sl=nar?wrap2(t('q5_'+k)):[t('q5_'+k)];return sl.map((q,j)=>`<text x="0" y="${y+bh*.75+(sl.length>1?(j?7:-7):0)}" font-size="${nar?12:14}" fill="var(--ink)">${esc(q)}</text>`).join('')+`<g class="bar"><rect x="${lw}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="var(--track)"/><rect class="fill" x="${lw}" y="${y}" width="0" data-w="${v/mxp*bw}" height="${bh}" rx="4" fill="${i===0?'var(--np)':'var(--etc)'}"/></g><text x="${lw+v/mxp*bw+8}" y="${y+bh*.75}" font-size="13" font-weight="700" fill="var(--ink)">${esc(t('pts',{n:v}))}</text>`;}).join('')
     +`<g class="handg" id="a_sv"><path d="M${lw+bw*.36},${18} Q${lw+bw*.2},${16} ${lw+bw*.14},${32}"/><text class="hand" x="${lw+bw*.38}" y="${nar?6:22}" font-size="${nar?16:19}">${(nar?wrap2(p('hand_sv')):[p('hand_sv')]).map((q,j)=>`<tspan x="${lw+bw*.38}" dy="${j?17:0}">${esc(q)}</tspan>`).join('')}</text></g></g>`;
   d1.setAttribute('viewBox',`0 0 ${W} ${H}`);d1.innerHTML=o;c1State(c1Step,true);setStageH();};
+const dtf=(x,y,g,s)=>`translate(${x}px,${y}px)${g==='cn'?' rotate(45deg)':''} scale(${s})`;
 const c1State=(i,inst)=>{c1Step=i;const l1=$('dl1'),l2=$('dl2');if(!l1)return;
   l1.style.opacity=i===4?0:1;l2.style.opacity=i===4?1:0;l1.style.pointerEvents=i===4?'none':'';
-  d1.querySelectorAll('.dc').forEach(c=>{const g=c.dataset.g,split=i>=1,x=split?c.dataset.x:c.dataset.x0;c.style.transform=`translate(${x}px,${c.dataset.y}px)`;
+  d1.querySelectorAll('.dc').forEach(c=>{const g=c.dataset.g,split=i>=1,x=split?c.dataset.x:c.dataset.x0;const big=(i===2&&g==='cn'&&c.dataset.i==='1')||(i===3&&g==='vn'&&c.dataset.i==='2');c.style.transform=dtf(x,c.dataset.y,g,big?1.5:1);
     c.style.transitionDelay=split&&!inst?(+c.dataset.i*60+GRP.indexOf(g)*30)+'ms':'0ms';
-    const em=(i===2&&g==='cn')||(i===3&&g==='vn');c.style.opacity=i===0?0:(i>=2&&!em?.22:1);c.setAttribute('r',(i===2&&g==='cn'&&c.dataset.i==='1')||(i===3&&g==='vn'&&c.dataset.i==='2')?12:8);});
+    const em=(i===2&&g==='cn')||(i===3&&g==='vn');c.style.opacity=i===0?0:(i>=2&&!em?.22:1);});
   d1.querySelectorAll('.span').forEach(s=>s.style.opacity=i===0?0:1);
   d1.querySelectorAll('.handg').forEach(g=>g.classList.toggle('on',(g.id==='a_all'&&(i===0||i===1))||(g.id==='a_cn'&&i===2)||(g.id==='a_vn'&&i===3)||(g.id==='a_sv'&&i===4)));
   l2.querySelectorAll('rect.fill').forEach(r=>r.setAttribute('width',i===4?r.dataset.w:0));
@@ -711,7 +746,7 @@ const drawWaf=()=>{const W=wbox.clientWidth;if(!W)return;const nar=W<520,gap=nar
   o+=`<g class="handg" id="w_h3"><path d="M${hx+4},${top-40} q16,2 14,${18}"/><text class="hand" x="${hx}" y="${top-38}" font-size="${nar?15:19}" text-anchor="end">${esc(p('hand_w3'))}</text></g></g>`;
   // survey layer: mean satisfaction on a 1–5 line
   const lw=nar?Math.min(120,W*.38):200,X=v=>lw+(v-1)/4*(W-lw-40),H2=Math.max(H,Q8.length*(nar?46:40)+60),rh=(H2-60)/Q8.length;
-  o+=`<g class="dl" id="wl2" style="opacity:0"><text x="0" y="12" font-size="13" fill="var(--mute)">${esc(p('sv8',{n:S.length}))}</text>`+[1,2,3,4,5].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="26" y2="${H2-18}" stroke="var(--line)"/><text x="${X(v)}" y="${H2-2}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`).join('')
+  o+=`<g class="dl" id="wl2" style="opacity:0"><text x="0" y="12" font-size="13" font-weight="700" fill="var(--ink)">${esc(p('sv8',{n:S.length}))}</text>`+[1,2,3,4,5].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="26" y2="${H2-18}" stroke="var(--line)"/><text x="${X(v)}" y="${H2-2}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`).join('')
     +Q8.map(([k,a],i)=>{const y=34+i*rh+rh/2,lab=t('q8_'+k),ln=nar?wrap2(lab):[lab];return ln.map((q,j)=>`<text x="0" y="${y+4+(ln.length>1?(j?8:-7):0)}" font-size="${nar?12:14}" fill="var(--ink)">${esc(q)}</text>`).join('')+`<line x1="${X(1)}" x2="${X(a)}" y1="${y}" y2="${y}" stroke="${i===0?'var(--vn)':'var(--etc)'}" stroke-width="3" stroke-linecap="round"/><circle cx="${X(a)}" cy="${y}" r="8" fill="${i===0?'var(--vn)':'var(--etc)'}"/><text x="${X(a)+14}" y="${y+5}" font-size="14" font-weight="700" fill="var(--ink)">${a.toFixed(1)}</text>`;}).join('')
     +`<g class="handg" id="w_h4"><path d="M${X(Q8[0][1])-8},${34+rh*.5-16} q8,0 6,8"/><text class="hand" x="${X(Q8[0][1])-12}" y="${34+rh*.5-12}" font-size="${nar?15:19}" text-anchor="end">${esc(p('hand_q8'))}</text></g></g>`;
   wsvg.setAttribute('viewBox',`0 0 ${W} ${Math.max(H,H2)}`);wsvg.innerHTML=o;c2State(c2Step,true);setStageH();};
@@ -762,7 +797,7 @@ const skLayer=()=>{const q=P4[cur],W=skb.clientWidth,H=skb.clientHeight,nar=W<52
   const hs=q.v.map(v=>v/100*av),tot=hs.reduce((a,b)=>a+b,0),mx=(x0+nw+x1)/2;let ly=pad+(H-pad*2-tot)/2,ry=pad,o=`<rect x="${x0}" y="${ly}" width="${nw}" height="${tot}" rx="3" fill="var(--${q.k})"/>`;
   hs.forEach((h,i)=>{const d=`M${x0+nw},${ly}C${mx},${ly} ${mx},${ry} ${x1},${ry}L${x1},${ry+h}C${mx},${ry+h} ${mx},${ly+h} ${x0+nw},${ly+h}Z`,ln=nar?wrap2(t('cat'+(i+1))):[t('cat'+(i+1))];
     o+=`<path class="rb${i===selFlow?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t('cat'+(i+1)))} ${q.v[i]}%" d="${d}" fill="var(--${q.k})" fill-opacity="${CATS[i]*.85}"/><rect x="${x1}" y="${ry}" width="${nw}" height="${Math.max(h,2)}" rx="3" fill="var(--${q.k})" fill-opacity="${Math.max(CATS[i],.35)}"/>`;
-    o+=`<text x="${x1+nw+8}" y="${ry+h/2-2}" font-size="${nar?14:18}" font-weight="700" fill="var(--ink)">${q.v[i]}%</text>`+ln.map((s,j)=>`<text x="${x1+nw+8}" y="${ry+h/2+15+j*14}" font-size="${nar?11:13}" fill="var(--mute)">${esc(s)}</text>`).join('');ly+=h;ry+=h+gap;});
+    o+=`<text x="${x1+nw+8}" y="${ry+h/2-2}" font-size="${nar?14:18}" font-weight="700" fill="var(--ink)">${q.v[i]}%</text>`+ln.map((s,j)=>`<text x="${x1+nw+8}" y="${ry+h/2+15+j*14}" font-size="${nar?12:13}" fill="var(--mute)">${esc(s)}</text>`).join('');ly+=h;ry+=h+gap;});
   return o;};
 const drawSk=fade=>{if(!skb.clientWidth)return;const ver=++skVer,old=[...sk.querySelectorAll('.layer')],g=document.createElementNS(NS,'g');sk.setAttribute('viewBox',`0 0 ${skb.clientWidth} ${skb.clientHeight}`);
   g.setAttribute('class','layer'+(fade&&!RM&&old.length?' entering':''));g.innerHTML=skLayer();sk.appendChild(g);sk.setAttribute('aria-label',t('c4_h')+' · '+pn(P4[cur]));
@@ -791,13 +826,15 @@ const fillCh234=()=>{
   P4.forEach((q,i)=>{$('c4n'+i).textContent=`${q.s}%`;});
   $('c4s0').textContent=p('c4s0',{s:P4[0].s,a:P4[0].v[0],b:P4[0].v[1]});$('c4s1').textContent=p('c4s1',{s:P4[1].s,a:P4[1].v[0],b:P4[1].v[1]});
   $('c4s2').textContent=p('c4s2',{s:P4[2].s,h:P4[2].v[2]});$('c4s3').textContent=p('c4s3',{a:P4[3].v[0]});
-  $('ins4').innerHTML=p('ins4');};
+  $('ins4').innerHTML=p('ins4');
+  const wy=K['020R'].rows;$('why_tk').textContent=p('why_tk',{cn:wy['중국'][5][0].toFixed(1),vn:wy['베트남'][1][0].toFixed(1)});$('emp_tk').textContent=p('emp_tk',{n:f(EMP[0][1])});};
 /* fork: each runner takes its group's most chosen road */
 const RUNG={np:'etc',mn:'etc',vn:'vn',cn:'cn'};
 const branchOf=k=>{const v=P4.find(q=>q.k===RUNG[k]).v;return v.indexOf(Math.max(...v));};
 
 /* ================= text + language ================= */
 const lsw=[...document.querySelectorAll('.lsw button')];
+const openMethods=()=>{const d=$('methods');if(d)d.open=true;};document.querySelectorAll('a[href="#methods"]').forEach(a=>a.addEventListener('click',openMethods));if(location.hash==='#methods')openMethods();
 const fill=()=>{document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));document.querySelectorAll('[data-p]').forEach(el=>el.textContent=p(el.dataset.p));
   $('lead').textContent=t('lead',{a:f(T['2020']),b:f(T['2025'])});
   const vn=by('베트남'),cn=by('중국'),mn=by('몽골'),np=by('네팔'),asia=top12.filter(c=>c.ct==='아시아').length;
@@ -809,11 +846,11 @@ const fill=()=>{document.querySelectorAll('[data-i]').forEach(el=>el.textContent
   $('c1s1').textContent=p('c1s1',{v:DATA1[0].all});$('c1s2').textContent=p('c1s2',{v:DATA1[1].cn});$('c1s3').textContent=p('c1s3',{v:DATA1[2].vn});
   $('c1s4').textContent=p('c1s4',{n:S.length,p:Q5[0][1]});
   $('ins1').innerHTML=p('ins1');
-  $('lg1').innerHTML=[['cn',RN.of('CN')],['vn',RN.of('VN')],['etc',t('g_etc_l')]].map(([k,n])=>`<span><i style="--c:var(--${k})"></i>${esc(n)}</span>`).join('')+`<span>│ ${esc(t('g_all'))}</span>`;
+  $('lg1').innerHTML=[['cn',RN.of('CN')],['vn',RN.of('VN')],['etc',t('g_etc_l')]].map(([k,n])=>`<span><i class="${k==='cn'?'dia':'dot'}" style="--c:var(--${k})"></i>${esc(n)}</span>`).join('')+`<span>│ ${esc(t('g_all'))}</span><span class="hint">${esc(p('dot_hint'))}</span>`;
   fillCh234();buildLik();document.title=p('doc_title');};
 const apply=lg=>{lang=lg==='en'?'en':'ko';const H=document.documentElement;H.lang=lang;H.classList.toggle('nk',lang!=='ko');
   RN=new Intl.DisplayNames([lang],{type:'region',fallback:'code'});NF=new Intl.NumberFormat(lang+'-u-nu-latn');lsw.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
-  fill();buildRace();buildMap();buildTop();drawBump();drawDots();drawWaf();drawRec();buildCh4();drawSk(false);showFlow();setStageH();requestAnimationFrame(buildRoad);try{localStorage.setItem('lang2',lang)}catch(e){}};
+  document.documentElement.classList.remove('boot');fill();buildRace();buildMap();buildTop();drawBump();drawDots();drawWaf();drawRec();buildCh4();drawSk(false);showFlow();setStageH();requestAnimationFrame(buildRoad);try{localStorage.setItem('lang2',lang)}catch(e){}};
 lsw.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
 const secIds=['s0','s1','ch1','ch2','ch3','ch4','end'],chips=[...document.querySelectorAll('.chip')];
 const navOn=()=>{const y=innerHeight*.35;let k=0;secIds.forEach((id,i)=>{if($(id).getBoundingClientRect().top<=y)k=i;});chips.forEach((c,i)=>c.classList.toggle('on',i===k));};
