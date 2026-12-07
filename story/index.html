@@ -325,7 +325,7 @@ html.boot .top,html.boot main{visibility:hidden}
       <div class="step" data-s="4"><p id="c2s4"></p><p class="small" id="c2s4b"></p></div>
     </div>
   </div>
-  <div class="in"><p class="src" data-i="src_c2"></p>
+  <div class="in"><p class="src"><span data-i="src_c2"></span> <span data-p="rse"></span></p>
     <div class="callout"><div class="cbig">47<span>%</span></div><div><p class="handline" data-p="c47_hand"></p><p data-i="call47"></p><p class="src" data-i="src47"></p></div></div>
     <p class="statement" id="ins2"></p><p class="stmt-b" data-i="ins2_b"></p></div>
 </section>
@@ -367,7 +367,7 @@ html.boot .top,html.boot main{visibility:hidden}
       <div><h3 class="h4" id="why_tk"></h3><p class="small" data-i="why_s"></p><div id="why"></div></div>
       <div><h3 class="h4" id="emp_tk"></h3><p class="small"><span data-i="emp_t"></span> · <span data-i="emp_s"></span></p><div id="emp"></div><p class="src" data-i="emp_note"></p></div>
     </div>
-    <p class="src" data-i="src_c4"></p>
+    <p class="src"><span data-i="src_c4"></span> <span data-p="rse"></span></p>
     <div class="people"><h3 class="h4" data-p="ppl_tk"></h3><p class="small"><span data-p="ours"></span> · <span id="vn"></span> · <span data-p="ppl_hint"></span></p><div class="cols" id="cols"></div><p id="pinfo" aria-live="polite"></p><p class="small" data-i="v4_txt"></p></div>
     <p class="statement" id="ins4"></p><p class="stmt-b" data-i="ins4_b"></p></div>
 </section>
@@ -427,7 +427,7 @@ html.boot .top,html.boot main{visibility:hidden}
 "cell1": "칸 하나 = 1%",
 "c2s0": "가장 큰 어려움은 세 묶음 모두 ‘언어’입니다. 베트남 {vn}%, 중국 {cn}%, 기타 {etc}%.",
 "c2s1": "지난 1년 동안 일해 본 경험: 베트남 {vn}%, 중국은 {cn}%뿐입니다.",
-"c2s2": "생활비는 어디서 나올까요? 색칠한 칸은 부모님 지원(중국 {cn}%, 베트남 {vn}%), 테두리만 있는 칸은 한국 아르바이트(베트남 {vj}%, 중국 {cj}%)입니다.",
+"c2s2": "생활비는 어디서 나올까요? 색칠한 칸은 부모님 지원(중국 {cn}%, 베트남 {vn}%), 테두리만 있는 칸은 한국 아르바이트(베트남 {vj}%, 중국 {cj}%{cs})입니다.",
 "c2s3": "받고 싶은 지원 1위는 ‘수업료 감면’. 전체 {all}%, 베트남은 {vn}%입니다.",
 "c2s4": "우리 설문 {n}명에게 6가지 항목의 만족도를 물었습니다. 가장 낮은 것은 ‘학비·생활비 부담’, 평균 {v}점입니다.",
 "c2s4b": "1 = 매우 불만족, 5 = 매우 만족 · 비대표 표본, 참고용",
@@ -465,7 +465,8 @@ html.boot .top,html.boot main{visibility:hidden}
 "why_tk": "돌아가는 이유 1위: 중국은 ‘가족·친구’({cn}%), 베트남은 ‘본국의 좋은 일자리’({vn}%)",
 "emp_tk": "한국에서 일자리를 얻은 졸업생은 베트남이 가장 많습니다 ({n}명)",
 "ppl_tk": "우리 응답자 11명 중 ‘본국으로 귀국’을 고른 사람은 없었습니다",
-"ppl_hint": "사람을 누르면 응답이 보입니다"
+"ppl_hint": "사람을 누르면 응답이 보입니다",
+"rse": "* 표시: 상대표준오차가 커서 해석에 주의가 필요한 값(KOSIS 표기). 막대가 흐린 것도 같은 뜻입니다."
 },
 "en": {
 "doc_title": "Same Study, Different Speeds",
@@ -500,7 +501,7 @@ html.boot .top,html.boot main{visibility:hidden}
 "cell1": "One square = 1%",
 "c2s0": "For all three groups the biggest difficulty is language: Vietnam {vn}%, China {cn}%, Others {etc}%.",
 "c2s1": "Worked in the past year: Vietnam {vn}%, China only {cn}%.",
-"c2s2": "Where does living money come from? Filled squares are parents (China {cn}%, Vietnam {vn}%); outlined squares are part-time work in Korea (Vietnam {vj}%, China {cj}%).",
+"c2s2": "Where does living money come from? Filled squares are parents (China {cn}%, Vietnam {vn}%); outlined squares are part-time work in Korea (Vietnam {vj}%, China {cj}%{cs}).",
 "c2s3": "The most wanted support is a tuition cut: {all}% of all students, {vn}% of Vietnamese students.",
 "c2s4": "We asked our {n} respondents how satisfied they are with six things. The lowest is “tuition and living costs”, averaging {v}.",
 "c2s4b": "1 = very dissatisfied, 5 = very satisfied · not representative, for reference only",
@@ -538,7 +539,8 @@ html.boot .top,html.boot main{visibility:hidden}
 "why_tk": "Top reason to go home: family for China ({cn}%), good jobs back home for Vietnam ({vn}%)",
 "emp_tk": "Vietnam has the most graduates employed in Korea ({n})",
 "ppl_tk": "None of our 11 respondents chose to go home",
-"ppl_hint": "tap a person to see the answer"
+"ppl_hint": "tap a person to see the answer",
+"rse": "* = high relative standard error in the KOSIS table; read with care. Faded bars mean the same."
 }
 }</script>
 <script>{
@@ -733,6 +735,7 @@ const kv=(tid,ci)=>Object.fromEntries(['cn','vn','etc','all'].map(g=>[g,K[tid].r
 const gname=g=>g==='etc'?t('g_etc'):g==='all'?t('g_all'):RN.of(g.toUpperCase());
 
 /* ================= chapter 2: three waffles (one square = 1%) ================= */
+const star=(tid,g,ci)=>K[tid].rows[KR[g]][ci][1]?'*':'';
 const W_LANG=kv('006R',1),W_WORK=kv('009R',1),W_PAR=kv('014R',5),W_JOB=kv('014R',6),W_SUP=kv('016R',2);
 const Q8=['study','cost','job','visa','korean','support'].map(k=>{const v=S.map(r=>+r['q8_'+k]);return [k,v.reduce((x,y)=>x+y,0)/v.length];}).sort((a,b)=>a[1]-b[1]);
 const wsvg=$('wafsvg'),wbox=$('waf');let c2Step=0,wGeo=null;
@@ -753,7 +756,7 @@ const drawWaf=()=>{const W=wbox.clientWidth;if(!W)return;const nar=W<520,gap=nar
 const c2State=i=>{c2Step=i;const l1=$('wl1'),l2=$('wl2');if(!l1)return;l1.style.opacity=i===4?0:1;l2.style.opacity=i===4?1:0;
   const M=[W_LANG,W_WORK,W_PAR,W_SUP][Math.min(i,3)];
   wsvg.querySelectorAll('rect.cell').forEach(r=>{const g=r.dataset.g,k=+r.dataset.i,a=Math.round(M[g]),b=i===2?Math.round(W_JOB[g]):0;const pj=k>=a&&k<a+b;r.setAttribute('fill',k<a?`var(--${g})`:pj?'var(--band)':'var(--track)');r.setAttribute('stroke',pj?`var(--${g})`:'none');r.setAttribute('stroke-width',pj?1.6:0);});
-  wsvg.querySelectorAll('.vv').forEach(tx=>{const g=tx.dataset.g;tx.textContent=i===2?`${M[g].toFixed(1)}% · ${W_JOB[g].toFixed(1)}%`:`${M[g].toFixed(1)}%`;tx.setAttribute('font-size',i===2?(wbox.clientWidth<520?12:22):(wbox.clientWidth<520?24:36));});
+  wsvg.querySelectorAll('.vv').forEach(tx=>{const g=tx.dataset.g;tx.textContent=i===2?`${M[g].toFixed(1)}% · ${W_JOB[g].toFixed(1)}%${star('014R',g,6)}`:`${M[g].toFixed(1)}%`;tx.setAttribute('font-size',i===2?(wbox.clientWidth<520?12:22):(wbox.clientWidth<520?24:36));});
   ['w_h1','w_h3','w_h4'].forEach((id,j)=>{const e=$(id);if(e)e.classList.toggle('on',[1,3,4][j]===i);});
   wsvg.setAttribute('aria-label',[p('w_lang'),p('w_work'),p('w_fund'),p('w_supp'),t('c2_t')][i]);
   $('lg2').innerHTML=i===4?'':i===2?`<span>${esc(lang==='ko'?'색칠한 칸 = 부모님 지원':'coloured = parents')}</span><span><i style="--c:transparent;outline:1.6px solid var(--ink);outline-offset:-2px"></i>${esc(lang==='ko'?'테두리 칸 = 한국 아르바이트':'outlined = part-time work in Korea')}</span>`:`<span>${esc([p('w_lang'),p('w_work'),'',p('w_supp')][i])}</span>`;};
@@ -809,7 +812,7 @@ const setPov=(i,fade=true)=>{if(i===cur&&sk.querySelector('.layer')&&fade)return
 new ResizeObserver(()=>drawSk(false)).observe(skb);scrolly($('sc5'),i=>setPov(i,true));
 const WI=[[5,'why1'],[1,'why2'],[2,'why3'],[3,'why4']],EMP=[['VN',6495,'vn'],['CN',4597,'cn'],['UZ',1263,'etc']],AN=['kr_job','kr_study','third','unsure'],NK={VN:'vn',CN:'cn',MN:'mn',NP:'np'};
 let picked=-1;
-const buildCh4=()=>{$('why').innerHTML=WI.map(([ci,k])=>`<div class="whyh">${esc(t(k))}</div>`+WG.map(g=>{const v=K['020R'].rows[KR[g]][ci];return `<div class="hb"><span style="color:var(--mute)">${esc(gname(g))}</span><span class="b"><i style="width:${v[0]/50*100}%;background:var(--${g});opacity:${v[1]?.5:1}"></i></span><span class="v">${v[0].toFixed(1)}%</span></div>`}).join('')).join('');
+const buildCh4=()=>{$('why').innerHTML=WI.map(([ci,k])=>`<div class="whyh">${esc(t(k))}</div>`+WG.map(g=>{const v=K['020R'].rows[KR[g]][ci];return `<div class="hb"><span style="color:var(--mute)">${esc(gname(g))}</span><span class="b"><i style="width:${v[0]/50*100}%;background:var(--${g});opacity:${v[1]?.5:1}"></i></span><span class="v">${v[0].toFixed(1)}%${v[1]?'*':''}</span></div>`}).join('')).join('');
   $('emp').innerHTML=EMP.map(([a2,v,k])=>`<div class="hb" style="grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em;font-size:15px"><span>${esc(RN.of(a2))}</span><span class="b" style="height:20px"><i style="width:${v/6495*100}%;background:var(--${k})"></i></span><span class="v">${f(v)}</span></div>`).join('');
   $('cols').innerHTML=AN.map(k=>`<div class="col">${esc(t('an_'+k))}<div class="ppl">${S.map((r,i)=>r.q9===k?`<button class="p" data-i="${i}" style="--c:var(--${NK[r.q1]})" aria-label="${esc(t('resp',{c:RN.of(r.q1),a:t('an_'+k)}))}"><svg><use href="#person"/></svg></button>`:'').join('')}</div></div>`).join('');
   $('vn').textContent=t('v4_n',{a:S.length,b:S.length});showPick();};
@@ -817,7 +820,7 @@ const showPick=()=>{const el=$('pinfo');if(picked<0){el.textContent=t('pinfo0');
 $('cols').addEventListener('click',e=>{const b=e.target.closest('.p');if(!b)return;picked=+b.dataset.i;showPick();});
 const fillCh234=()=>{
   $('c2s0').textContent=p('c2s0',W_LANG);$('c2s1').textContent=p('c2s1',W_WORK);
-  $('c2s2').textContent=p('c2s2',{cn:W_PAR.cn.toFixed(1),vn:W_PAR.vn.toFixed(1),vj:W_JOB.vn.toFixed(1),cj:W_JOB.cn.toFixed(1)});$('c2s3').textContent=p('c2s3',W_SUP);
+  $('c2s2').textContent=p('c2s2',{cn:W_PAR.cn.toFixed(1),vn:W_PAR.vn.toFixed(1),vj:W_JOB.vn.toFixed(1),cj:W_JOB.cn.toFixed(1),cs:star('014R','cn',6)});$('c2s3').textContent=p('c2s3',W_SUP);
   $('c2s4').textContent=p('c2s4',{n:S.length,v:Q8[0][1].toFixed(1)});$('c2s4b').textContent=p('c2s4b');
   $('ins2').innerHTML=p('ins2');
   const a7=S.filter(r=>+r.q10>=7).length,b9=S.filter(r=>+r.q10>=9).length;
