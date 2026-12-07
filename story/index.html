@@ -583,11 +583,12 @@ const MAXX=6.5,race=$('race');let ran=false;
 const buildRace=()=>{race.innerHTML=RUN.map(r=>`<div class="lane" style="--c:var(--${r.k})"><div class="nm">${esc(rn(r.c))}<small>${f(r.c.t[0])} → ${f(r.c.t[5])}</small></div><div class="trk"><div class="runner" data-x="${x2(r.m)}"><i></i><span class="x">×${ran?x2(r.m):'1.00'}</span></div></div></div>`).join('')
   +`<div class="ticks">${[1,2,3,4,5,6].map(x=>`<span style="left:calc(11px + (100% - 22px) * ${(x-1)/(MAXX-1)})">×${x}</span>`).join('')}</div>`;
   race.setAttribute('aria-label',RUN.map(r=>`${rn(r.c)} ×${x2(r.m)}`).join(', '));place(false);};
-const place=anim=>race.querySelectorAll('.runner').forEach((el,i)=>{const tw=el.parentElement.clientWidth,px=((+el.dataset.x-1)/(MAXX-1))*(tw-22);el.classList.toggle('flip',px>tw-90);
+const place=anim=>(!anim&&racing)?0:race.querySelectorAll('.runner').forEach((el,i)=>{const tw=el.parentElement.clientWidth,px=((+el.dataset.x-1)/(MAXX-1))*(tw-22);el.classList.toggle('flip',px>tw-90);
   if(!anim||RM){el.style.transition='none';el.style.left=(ran||RM?px:0)+'px';if(RM)el.querySelector('.x').textContent='×'+el.dataset.x;return;}
-  el.style.transition=`left 1800ms var(--ease-out) ${i*120}ms`;el.style.left=px+'px';const sp=el.querySelector('.x'),to=+el.dataset.x,t0=performance.now()+i*120;
+  el.style.transition='none';el.style.left='0px';void el.offsetWidth;el.style.transition=`left 1800ms var(--ease-out) ${i*120}ms`;el.style.left=px+'px';const sp=el.querySelector('.x'),to=+el.dataset.x,t0=performance.now()+i*120;
   const st=now=>{const q=Math.min(1,Math.max(0,(now-t0)/1800));sp.textContent='×'+(1+(to-1)*ease(q)).toFixed(2);if(q<1)requestAnimationFrame(st);};requestAnimationFrame(st);});
-const run=()=>{ran=true;race.querySelectorAll('.runner').forEach(el=>{el.style.transition='none';el.style.left='0';});requestAnimationFrame(()=>requestAnimationFrame(()=>place(true)));};
+let racing=0;
+const run=()=>{ran=true;clearTimeout(racing);racing=setTimeout(()=>racing=0,2600);place(true);};
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){run();o.disconnect();}}),{threshold:.4}).observe(race);
 $('replay').addEventListener('click',run);new ResizeObserver(()=>place(false)).observe(race);
 
@@ -673,8 +674,9 @@ scrolly($('sc1'),i=>mapState(i,false));
 
 /* ================= bump (top 8) ================= */
 const top8=C.filter(c=>c.iso).slice(0,8),rank=YRS.map((y,i)=>{const s=C.filter(c=>c.iso).slice().sort((a,b)=>b.t[i]-a.t[i]);return Object.fromEntries(s.map((c,j)=>[c.ko,j+1]));});
-const bsvg=$('bumpsvg'),bbox=$('bump');let bumpSeen=false;
-const drawBump=()=>{const W=bbox.clientWidth;if(!W)return;const H=W<500?300:340,L0=20,R=W<500?96:128,Tp=24,Bt=26,n=YRS.length,maxR=Math.max(8,...top8.flatMap(c=>rank.map(r=>r[c.ko])));
+const bsvg=$('bumpsvg'),bbox=$('bump');let bumpSeen=false,bumpAnim=false;
+const bumpGo=()=>{if(RM)return;bsvg.querySelectorAll('polyline').forEach(q=>{q.style.transition='none';q.style.strokeDashoffset=q.getTotalLength()+'px';void getComputedStyle(q).strokeDashoffset;q.style.transition='';q.style.strokeDashoffset='0px';});};
+const drawBump=()=>{const W=bbox.clientWidth;if(!W)return;bumpW=W;const H=W<500?300:340,L0=20,R=W<500?96:128,Tp=24,Bt=26,n=YRS.length,maxR=Math.max(8,...top8.flatMap(c=>rank.map(r=>r[c.ko])));
   const X=i=>L0+i*(W-L0-R)/(n-1),Yr=r=>Tp+(r-1)*(H-Tp-Bt)/(maxR-1);
   let o=YRS.map((y,i)=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${W<500&&i%2?'':y}</text>`).join('');
   top8.slice().reverse().forEach((c,ci)=>{const k=fk(c),col=k?`var(--${k})`:'var(--etc)',pts=rank.map((r,i)=>[X(i),Yr(r[c.ko])]),nm=rn(c);
@@ -683,10 +685,10 @@ const drawBump=()=>{const W=bbox.clientWidth;if(!W)return;const H=W<500?300:340,
   const np=by('네팔'),mn=by('몽골');
   const bx=X(n-1)-24,bt=Yr(4),bb2=Yr(5),bm=(bt+bb2)/2,hs=W<500?16:19,tx0=W<500?L0:bx-10;o+=`<g class="handg on">${W<500?'':`<path d="M${bx+6},${bt+3} q-6,0 -6,6 v${bb2-bt-12} q0,6 6,6" style="fill:none;stroke:var(--ink);stroke-width:1.8"/><path d="M${bx-6},${H+8} C${bx-8},${H-30} ${bx-12},${bm+24} ${bx-3},${bm+2}" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round"/>`}<text class="hand" x="${tx0}" y="${H+24}" font-size="${hs}" text-anchor="${W<500?'start':'end'}">${esc(p('hand_bump',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])}))}</text></g>`;
   bsvg.setAttribute('viewBox',`0 0 ${W} ${H+30}`);bsvg.innerHTML=o;bsvg.setAttribute('aria-label',p('bump_h'));
-  bsvg.querySelectorAll('polyline').forEach(q=>{const l=q.getTotalLength();q.style.strokeDasharray=l;q.style.strokeDashoffset=bumpSeen||RM?0:l;});};
-new ResizeObserver(drawBump).observe(bbox);
+  bsvg.querySelectorAll('polyline').forEach(q=>{const l=q.getTotalLength();q.style.strokeDasharray=l+'px';q.style.strokeDashoffset=((bumpSeen&&!bumpAnim)||RM?0:l)+'px';});if(bumpAnim)bumpGo();};
+let bumpW=0;new ResizeObserver(()=>{if(bbox.clientWidth===bumpW)return;bumpW=bbox.clientWidth;drawBump();}).observe(bbox);
 bindTip(bsvg,$('tipb'),bbox,el=>{const d=el.dataset&&el.dataset.b;if(!d)return '';const [n,y,r,v]=d.split('|');return `<b>${n}</b><br>${esc(p('bump_tip',{y,r,v}))}`;});
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){bumpSeen=true;bsvg.querySelectorAll('polyline').forEach(q=>q.style.strokeDashoffset=0);o.disconnect();}}),{threshold:.3}).observe(bbox);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){bumpSeen=true;bumpAnim=true;setTimeout(()=>bumpAnim=false,2200);bumpGo();o.disconnect();}}),{threshold:.3}).observe(bbox);
 const buildTop=()=>{$('top10').innerHTML=C.slice(0,10).map((c,i)=>`<li><b style="color:var(--${fk(c)||'mute'})">${i+1}</b><span>${esc(rn(c))} <small>×${x2(mult(c))}</small></span><span class="v">${f(c.t[5])}</span></li>`).join('');
   const np=by('네팔'),mn=by('몽골');$('bump_p').textContent=p('bump_p',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])});};
 
