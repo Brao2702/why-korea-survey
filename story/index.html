@@ -303,6 +303,9 @@ html.boot .top,html.boot main{visibility:hidden}
 #bumpsvg .bpt,#bumpsvg .blab{transition:opacity var(--dur-fast)}
 #bumpsvg.hl .rib:not(.on){opacity:.12}#bumpsvg.hl .bpt:not(.on),#bumpsvg.hl .blab:not(.on){opacity:.25}
 #bumpsvg .bhit{cursor:pointer}
+/* road swings to both sides at every width: reserve a lane on the right too */
+@media (max-width:1259px){.in,.scrolly{padding-right:calc(max(16px,env(safe-area-inset-right,0px)) + var(--roadw))}.pull{padding-inline:calc(var(--gut) + var(--roadw))}}
+@media (max-width:640px){:root{--roadw:24px;--gut:max(10px,env(safe-area-inset-left,0px))}.in,.scrolly{padding-right:calc(max(10px,env(safe-area-inset-right,0px)) + var(--roadw))}}
 </style>
 </head>
 <body>
@@ -730,7 +733,7 @@ const road=$('road'),runSvg=$('run'),main=$('main'),ghost=$('roadGhost'),line=$(
 let stationL=[],samp=[],total=0,bs=[],bl=[],lastY=0,pos=RUN.map(()=>0),rafR=0;
 const sampleOf=pth=>{const L=pth.getTotalLength(),a=[];for(let l=0;l<=L;l+=5){const q=pth.getPointAtLength(l);a.push([l,q.x,q.y]);}return [a,L];};
 const buildRoad=()=>{const W=main.clientWidth,H=main.scrollHeight,mr=main.getBoundingClientRect(),top0=mr.top+scrollY;[road,runSvg].forEach(s=>{s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';});
-  const narrow=W<1260,lane=W<=640?13:22,contentL=(W-1080)/2,L0=narrow?lane:Math.max(24,Math.min(34,contentL*.3)),R0=narrow?lane:W-L0;
+  const narrow=W<1260,lane=W<=640?13:22,contentL=(W-1080)/2,L0=narrow?lane:Math.max(24,Math.min(34,contentL*.3)),R0=narrow?W-lane:W-L0;
   const ys=el=>el.getBoundingClientRect().top+scrollY-top0;
   const secs=[...main.querySelectorAll('.hero,.band')],cross=[...main.querySelectorAll('.cross')],fp=$('forkpad');
   let side=0,x=L0,d=`M${x},${ys($('race'))-10}`;const pts=[];
@@ -738,8 +741,8 @@ const buildRoad=()=>{const W=main.clientWidth,H=main.scrollHeight,mr=main.getBou
     if(s.id==='end'){d+=` L${x},${ys(fp)+30}`;return;}
     const cr=cross[i];if(!cr){d+=` L${x},${yb}`;return;}
     const c0=ys(cr),c1=c0+cr.offsetHeight;d+=` L${x},${c0}`;
-    const nx=narrow?x:(cr.dataset.road==='fork'?L0:(side?L0:R0));const my=(c0+c1)/2;
-    d+=narrow||nx===x?` C${x},${my} ${x+lane*.9},${c0+20} ${x+lane*.9},${my} S${x},${c1-10} ${x},${c1}`:` C${x},${my} ${nx},${my} ${nx},${c1}`;
+    const nx=cr.dataset.road==='fork'?L0:(side?L0:R0);const my=(c0+c1)/2;
+    d+=nx===x?` C${x},${my} ${x+lane*.9},${c0+20} ${x+lane*.9},${my} S${x},${c1-10} ${x},${c1}`:` C${x},${my} ${nx},${my} ${nx},${c1}`;
     if(nx!==x)side=1-side;x=nx;});
   ghost.setAttribute('d',d);line.setAttribute('d',d);[samp,total]=sampleOf(line);lastY=samp.length?samp[samp.length-1][2]:0;
   line.style.strokeDasharray=total;
