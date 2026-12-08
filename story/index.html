@@ -49,13 +49,13 @@ main{position:relative}
 .prog{height:3px;background:linear-gradient(90deg,var(--np),var(--mn),var(--vn),var(--cn));transform:scaleX(0);transform-origin:left}
 
 /* road */
-#road,#run{position:absolute;inset:0 auto auto 0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}#road{mix-blend-mode:difference}
-#roadGhost{fill:none;stroke:#fff;stroke-opacity:.22;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
-#roadLine{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-opacity:.9}
+#road,#run{position:absolute;inset:0 auto auto 0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+#roadGhost{fill:none;stroke:url(#roadGrad);stroke-opacity:.3;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+#roadLine{fill:none;stroke:url(#roadGrad);stroke-width:3.5;stroke-linecap:round;stroke-opacity:.9}
 .night #road{}
 #runners circle{stroke:var(--bg);stroke-width:2.5}
 #runners text{font:700 12px var(--ff);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}#runners circle{stroke:#fff}
-#stations circle{fill:#000;stroke:#fff;stroke-width:3}
+
 #stations text{font:700 16px var(--hf);fill:var(--road)}
 
 /* hero */
@@ -228,7 +228,7 @@ html.nk .cbig{font-family:var(--ff);font-weight:800}
 .cta{display:inline-block;background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 24px;font-weight:700;text-decoration:none;margin:10px 0 20px}
 details{border-top:1px solid var(--line);padding-top:12px;font-size:var(--t-sm)}summary{cursor:pointer;font-weight:700}details li{margin:6px 0;color:var(--mute);max-width:56ch}
 footer{font-size:var(--t-sm);color:var(--mute);margin-top:24px}
-#fork path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round}
+#fork path{fill:none;stroke:url(#roadGrad);stroke-width:3.5;stroke-linecap:round}
 #forkLabels text{font:700 var(--t-sm) var(--ff);fill:var(--ink)}
 #forkLabels .pc{font-weight:400;fill:var(--mute)}
 
@@ -272,6 +272,28 @@ html.boot .top,html.boot main{visibility:hidden}
 .recap .pair b{font-size:var(--t-xl)}.recap .pair i{font-style:normal;font-size:var(--t-sm);color:var(--mute)}
 .cta-note{font-size:var(--t-sm);color:var(--mute);margin:-12px 0 20px}
 .recap .pair b{color:var(--ink)}
+
+/* stations on the road */
+#stations .stl{font:700 12px var(--ff);letter-spacing:.02em;opacity:.55;transition:opacity var(--dur-ui)}
+#stations .ring{opacity:0;transform-box:fill-box;transform-origin:center}
+#stations .st.hit .stl{opacity:1}
+#stations .st.hit .ring{animation:pulse 1.1s var(--ease-out) 1}
+@keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+/* Others note */
+.grpnote{font-size:var(--t-sm);color:var(--mute);max-width:44em;margin:-18px 0 26px;line-height:1.6}
+.gflow{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:700;margin-right:6px;white-space:nowrap}
+.gd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-left:2px}
+/* table view */
+.tbl{margin:14px 0 0;font-size:var(--t-sm)}
+.tbl summary{cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink)}
+.tbl summary::before{content:"▦";font-weight:400;opacity:.7}
+.tw{overflow-x:auto;max-width:100%}
+.tw table{border-collapse:collapse;margin:8px 0 18px;min-width:min(100%,520px);font-variant-numeric:tabular-nums}
+.tw caption{text-align:left;font-weight:700;padding:4px 0 6px;color:var(--ink)}
+.tw th,.tw td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tw thead th{color:var(--mute);font-weight:500;font-size:var(--t-xs)}
+.tw .n{text-align:right}
+.tw tbody th{font-weight:500}
 </style>
 </head>
 <body>
@@ -282,7 +304,7 @@ html.boot .top,html.boot main{visibility:hidden}
 </div><div class="prog" id="prog"></div></nav>
 
 <main id="main">
-<svg id="road" aria-hidden="true"><path id="roadGhost"/><path id="roadLine"/><g id="stations"></g><g id="fork"></g></svg><svg id="run" aria-hidden="true"><g id="forkLabels"></g><g id="runners"></g></svg>
+<svg id="road" aria-hidden="true"><defs><linearGradient id="roadGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"></linearGradient></defs><path id="roadGhost"/><path id="roadLine"/><g id="stations"></g><g id="fork"></g></svg><svg id="run" aria-hidden="true"><g id="forkLabels"></g><g id="runners"></g></svg>
 
 <header class="hero" id="s0">
   <div class="in">
@@ -317,7 +339,7 @@ html.boot .top,html.boot main{visibility:hidden}
       <ol class="top10" id="top10"></ol></div>
     <div><div class="fig" id="bump"><svg id="bumpsvg" role="img" tabindex="-1"></svg><div class="tip" id="tipb"></div></div><p class="small hint" data-p="tap_hint"></p></div>
   </div>
-  <div class="in"><p class="src"><span data-i="src_moj"></span>. <span data-i="s1_note"></span></p></div>
+  <div class="in"><p class="src"><span data-i="src_moj"></span>. <span data-i="s1_note"></span></p><details class="tbl" id="tb_s1"><summary data-p="tbl_sum"></summary><div class="tw" id="tw_s1"></div></details></div>
 </section>
 
 <div class="cross" data-road="cross"></div>
@@ -325,6 +347,7 @@ html.boot .top,html.boot main{visibility:hidden}
 <section class="band sand" id="ch1">
   <div class="in">
     <div class="chead"><span class="chnum" aria-hidden="true">01</span><div><p class="ckick"><span data-i="survey"></span> Q5 · <span data-i="b1"></span></p><h2 class="h2" data-i="c1_h"></h2></div></div>
+    <p class="grpnote" id="grpnote"></p>
   </div>
   <div class="scrolly" id="sc2">
     <div class="stage"><div class="fig" id="dot1"><svg id="dot1svg" role="img" tabindex="-1"></svg><div class="tip" id="tip1"></div></div><div class="legend" id="lg1"></div></div>
@@ -336,7 +359,7 @@ html.boot .top,html.boot main{visibility:hidden}
       <div class="step" data-s="4"><p id="c1s4"></p><p class="small" data-p="c1s4b"></p></div>
     </div>
   </div>
-  <div class="in"><p class="src" data-i="src_c1"></p></div>
+  <div class="in"><p class="src" data-i="src_c1"></p><details class="tbl" id="tb_c1"><summary data-p="tbl_sum"></summary><div class="tw" id="tw_c1"></div></details></div>
   <figure class="pull">
     <blockquote lang="en" dir="ltr"><span class="qm">“</span>It was less expensive.<span class="qm">”</span></blockquote>
     <figcaption data-i="q7_attr"></figcaption>
@@ -358,7 +381,7 @@ html.boot .top,html.boot main{visibility:hidden}
       <div class="step" data-s="4"><p id="c2s4"></p><p class="small" id="c2s4b"></p></div>
     </div>
   </div>
-  <div class="in"><p class="src"><span data-i="src_c2"></span> <span data-p="rse"></span></p>
+  <div class="in"><p class="src"><span data-i="src_c2"></span> <span data-p="rse"></span></p><details class="tbl" id="tb_c2"><summary data-p="tbl_sum"></summary><div class="tw" id="tw_c2"></div></details>
     <div class="callout"><div class="cbig">47<span>%</span></div><div><p class="handline" data-p="c47_hand"></p><p data-i="call47"></p><p class="src" data-i="src47"></p></div></div>
     <p class="statement" id="ins2"></p><p class="stmt-b" data-i="ins2_b"></p></div>
 </section>
@@ -377,7 +400,7 @@ html.boot .top,html.boot main{visibility:hidden}
   </div>
   <div class="in">
     <div class="lk2"><h3 class="h4" data-p="lik_tk"></h3><p class="small"><span data-i="lik_t"></span> · <span data-i="lik_s"></span></p><div id="lik"></div><div class="legend" id="liklg"></div></div>
-    <p class="src" data-i="src_c3"></p>
+    <p class="src" data-i="src_c3"></p><details class="tbl" id="tb_c3"><summary data-p="tbl_sum"></summary><div class="tw" id="tw_c3"></div></details>
     <p class="statement" data-i="ins3_t"></p><p class="stmt-b" data-i="ins3_b"></p></div>
 </section>
 
@@ -400,7 +423,7 @@ html.boot .top,html.boot main{visibility:hidden}
       <div><h3 class="h4" id="why_tk"></h3><p class="small" data-i="why_s"></p><div id="why"></div></div>
       <div><h3 class="h4" id="emp_tk"></h3><p class="small"><span data-i="emp_t"></span> · <span data-i="emp_s"></span></p><div id="emp"></div><p class="src" data-i="emp_note"></p></div>
     </div>
-    <p class="src"><span data-i="src_c4"></span> <span data-p="rse"></span></p>
+    <p class="src"><span data-i="src_c4"></span> <span data-p="rse"></span></p><details class="tbl" id="tb_c4"><summary data-p="tbl_sum"></summary><div class="tw" id="tw_c4"></div></details>
     <div class="people"><h3 class="h4" data-p="ppl_tk"></h3><p class="small"><span data-p="ours"></span> · <span id="vn"></span> · <span data-p="ppl_hint"></span></p><div class="cols" id="cols"></div><p id="pinfo" aria-live="polite"></p><p class="small" data-i="v4_txt"></p></div>
     <p class="statement" id="ins4"></p><p class="stmt-b" data-i="ins4_b"></p></div>
 </section>
@@ -499,7 +522,34 @@ html.boot .top,html.boot main{visibility:hidden}
 "pet_note": "꽃잎 넓이 ∝ 비율 · 꽃잎을 누르면 값이 보입니다 · 흐린 꽃잎(*)은 상대표준오차가 큰 값",
 "iso_note": "사람 하나 = 졸업생 100명 (반올림). 정확한 수는 오른쪽 숫자입니다.",
 "top_reason": "가장 큰 이유",
-"cta_note": "이 페이지의 설문 결과는 2026년 12월 7일까지의 응답 11명입니다. 새 응답은 반영되지 않습니다."
+"cta_note": "이 페이지의 설문 결과는 2026년 12월 7일까지의 응답 11명입니다. 새 응답은 반영되지 않습니다.",
+"tbl_sum": "표로 보기",
+"grp_note": "KOSIS 국적별 표는 중국과 베트남만 따로 발표하고, 몽골·네팔 등은 ‘기타’로 묶습니다. 그래서 이 장부터 두 나라는 회색 ‘기타’ 안에 있습니다.",
+"th_country": "나라",
+"th_x": "2020→2025 배수",
+"th_share": "2025 비중",
+"th_item": "항목",
+"th_pts": "점수",
+"th_mean": "평균 (1~5)",
+"th_score": "점수",
+"th_n": "응답자 수",
+"th_stay": "한국에 남음",
+"th_rec": "추천한다",
+"th_n2": "인원",
+"tb_q5": "우리 설문 Q5 · 순위 가중 점수 (11명)",
+"tb_q8": "우리 설문 Q8 · 만족도 평균 (11명)",
+"tb_q10": "우리 설문 Q10 · 추천 점수 분포 (11명)",
+"tb_lik": "대학 만족도 (%)",
+"tb_018": "졸업 후 계획 (%)",
+"tb_020": "귀국 이유 (%, 귀국 예정자)",
+"tb_emp": "2019~2025년 졸업 유학생 중 한국 취업자 (명)",
+"tb_c2": "공식 조사 (%)",
+"tb_s1": "상위 12개국 (명)",
+"m_lang": "가장 큰 어려움: 언어",
+"m_work": "지난 1년 일한 경험",
+"m_par": "생활비: 부모님 지원",
+"m_job": "생활비: 한국 아르바이트",
+"m_sup": "받고 싶은 지원: 수업료 감면"
 },
 "en": {
 "doc_title": "Same Study, Different Speeds",
@@ -577,7 +627,34 @@ html.boot .top,html.boot main{visibility:hidden}
 "pet_note": "Petal area ∝ share · tap a petal for its value · faded petal (*) = high standard error",
 "iso_note": "One figure = 100 graduates (rounded). Exact counts on the right.",
 "top_reason": "Top reason",
-"cta_note": "The survey results on this page are the 11 answers received by 7 Dec 2026; new answers are not added."
+"cta_note": "The survey results on this page are the 11 answers received by 7 Dec 2026; new answers are not added.",
+"tbl_sum": "View as table",
+"grp_note": "KOSIS publishes China and Vietnam separately and groups Mongolia, Nepal and others as “Others”. From this chapter on, the two countries sit inside grey “Others”.",
+"th_country": "Country",
+"th_x": "×, 2020→2025",
+"th_share": "Share 2025",
+"th_item": "Item",
+"th_pts": "Points",
+"th_mean": "Mean (1–5)",
+"th_score": "Score",
+"th_n": "Respondents",
+"th_stay": "Stay in Korea",
+"th_rec": "Would recommend",
+"th_n2": "People",
+"tb_q5": "Our survey Q5 · rank-weighted points (11 people)",
+"tb_q8": "Our survey Q8 · mean satisfaction (11 people)",
+"tb_q10": "Our survey Q10 · score distribution (11 people)",
+"tb_lik": "University satisfaction (%)",
+"tb_018": "Plans after graduation (%)",
+"tb_020": "Reasons for going home (%, of those going home)",
+"tb_emp": "Graduates of 2019–2025 employed in Korea (people)",
+"tb_c2": "National survey (%)",
+"tb_s1": "Top 12 countries (students)",
+"m_lang": "Biggest difficulty: language",
+"m_work": "Worked in the past year",
+"m_par": "Living money: parents",
+"m_job": "Living money: part-time work in Korea",
+"m_sup": "Support wanted: tuition cut"
 }
 }</script>
 <script>{
@@ -639,14 +716,14 @@ $('replay').addEventListener('click',run);new ResizeObserver(()=>place(false)).o
 
 /* ================= road: one path through the page, runners at its head, fork at the end ================= */
 const road=$('road'),runSvg=$('run'),main=$('main'),ghost=$('roadGhost'),line=$('roadLine'),gR=$('runners'),gS=$('stations'),gF=$('fork'),gFL=$('forkLabels');
-let samp=[],total=0,bs=[],bl=[],lastY=0,pos=RUN.map(()=>0),rafR=0;
+let stationL=[],samp=[],total=0,bs=[],bl=[],lastY=0,pos=RUN.map(()=>0),rafR=0;
 const sampleOf=pth=>{const L=pth.getTotalLength(),a=[];for(let l=0;l<=L;l+=5){const q=pth.getPointAtLength(l);a.push([l,q.x,q.y]);}return [a,L];};
 const buildRoad=()=>{const W=main.clientWidth,H=main.scrollHeight,mr=main.getBoundingClientRect(),top0=mr.top+scrollY;[road,runSvg].forEach(s=>{s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';});
   const narrow=W<1260,lane=W<=640?13:22,contentL=(W-1080)/2,L0=narrow?lane:Math.max(24,Math.min(34,contentL*.3)),R0=narrow?lane:W-L0;
   const ys=el=>el.getBoundingClientRect().top+scrollY-top0;
   const secs=[...main.querySelectorAll('.hero,.band')],cross=[...main.querySelectorAll('.cross')],fp=$('forkpad');
   let side=0,x=L0,d=`M${x},${ys($('race'))-10}`;const pts=[];
-  secs.forEach((s,i)=>{const yb=ys(s)+s.offsetHeight;if(i>0&&s.id!=='end')pts.push([x,ys(s)+40]);
+  secs.forEach((s,i)=>{const yb=ys(s)+s.offsetHeight;if(i>0&&s.id!=='end')pts.push([x,ys(s)+40,s.id]);
     if(s.id==='end'){d+=` L${x},${ys(fp)+30}`;return;}
     const cr=cross[i];if(!cr){d+=` L${x},${yb}`;return;}
     const c0=ys(cr),c1=c0+cr.offsetHeight;d+=` L${x},${c0}`;
@@ -654,7 +731,14 @@ const buildRoad=()=>{const W=main.clientWidth,H=main.scrollHeight,mr=main.getBou
     d+=narrow||nx===x?` C${x},${my} ${x+lane*.9},${c0+20} ${x+lane*.9},${my} S${x},${c1-10} ${x},${c1}`:` C${x},${my} ${nx},${my} ${nx},${c1}`;
     if(nx!==x)side=1-side;x=nx;});
   ghost.setAttribute('d',d);line.setAttribute('d',d);[samp,total]=sampleOf(line);lastY=samp.length?samp[samp.length-1][2]:0;
-  line.style.strokeDasharray=total;gS.innerHTML=pts.map(([px,py])=>`<circle cx="${px}" cy="${py}" r="7"/>`).join('');
+  line.style.strokeDasharray=total;
+  const bgOf=el=>{let e=el;while(e&&e!==document.documentElement){const c=getComputedStyle(e).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5))return m.slice(0,3).map(Number);e=e.parentElement;}return [251,247,241];};
+  const lum=([r,g,b2])=>(.2126*r+.7152*g+.0722*b2)/255;
+  const blocks=[...main.children].filter(e=>e.matches('.hero,.cross,.band'));const grad=$('roadGrad');grad.setAttribute('y2',H);
+  grad.innerHTML=blocks.map(e=>{const c=lum(bgOf(e))>.45?'#2a2622':'#ece5d9',t0=Math.max(0,ys(e)/H),t1=Math.min(1,(ys(e)+e.offsetHeight)/H);return `<stop offset="${t0.toFixed(5)}" stop-color="${c}"/><stop offset="${t1.toFixed(5)}" stop-color="${c}"/>`;}).join('');
+  stationL=pts.map(([px,py])=>{let best=0,bd=1e9;samp.forEach(([l,sx,sy])=>{const d=Math.abs(sy-py)+Math.abs(sx-px);if(d<bd){bd=d;best=l;}});return best;});
+  gS.innerHTML=pts.map(([px,py,id],k)=>{const sec=$(id),bg=bgOf(sec),fillc=`rgb(${bg.join(',')})`,ink=lum(bg)>.45?'#2a2622':'#ece5d9',chip=document.querySelector(`.chip[href="#${id}"]`),lab=chip?chip.textContent:'';
+    return `<g class="st" data-k="${k}"><circle class="ring" cx="${px}" cy="${py}" r="7" fill="none" stroke="${ink}"/><circle cx="${px}" cy="${py}" r="7" fill="${fillc}" stroke="${ink}" stroke-width="3"/>${narrow?'':`<text transform="translate(${px+(px<W/2?13:-13)},${py+14}) rotate(90)" fill="${ink}" text-anchor="start" class="stl" ${px<W/2?'':'dy="0"'}>${esc(lab)}</text>`}</g>`;}).join('');
   // four branches
   const yF=lastY,fh=fp.offsetHeight,tx=narrow?Math.max(x+120,W*.42):Math.min(x+W*.5,x+620),TY=i=>yF+60+i*(fh-150)/3;
   gF.innerHTML=[0,1,2,3].map(i=>{const ty=TY(i);return `<path d="M${x},${yF} C${x},${yF+(ty-yF)*.85} ${x+(tx-x)*.3},${ty} ${tx},${ty}"/>`;}).join('');
@@ -664,12 +748,13 @@ const buildRoad=()=>{const W=main.clientWidth,H=main.scrollHeight,mr=main.getBou
   tickRoad(true);};
 const at=(a,l)=>{if(!a.length)return [0,0,0];const i=Math.max(0,Math.min(a.length-1,Math.round(l/5)));return a[i];};
 const headLen=()=>{const mr=main.getBoundingClientRect(),y=innerHeight*.58-mr.top;if(!samp.length||samp[0][2]>y)return 0;if(y>lastY)return total+(y-lastY)*2.2;let lo=0,hi=samp.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(samp[m][2]<=y)lo=m;else hi=m-1;}return samp[lo][0];};
-const tickRoad=snap=>{const h=headLen(),gap=main.clientWidth<=640?16:26,mx=RUN[0].m;line.style.strokeDashoffset=total-Math.min(h,total);
+const tickRoad=snap=>{const h=headLen();gS.querySelectorAll('.st').forEach((g,k)=>g.classList.toggle('hit',h>=stationL[k]));const gap=main.clientWidth<=640?16:26,mx=RUN[0].m;line.style.strokeDashoffset=total-Math.min(h,total);
   const over=Math.max(0,h-total);[...gF.children].forEach((pth,i)=>pth.style.strokeDashoffset=bl[i]-Math.min(over,bl[i]));[...gFL.children].forEach((g,i)=>g.style.opacity=over>bl[i]*.45?1:0);
   let moving=false,prev=Infinity;RUN.forEach((r,i)=>{let target=Math.max(0,h-gap*(mx-r.m)*1.6);if(i>0)target=Math.max(0,Math.min(target,prev-20));prev=target;const b=branchOf(r.k);target=Math.min(target,total+(bl[b]||0));
     pos[i]=snap||RM?target:pos[i]+(target-pos[i])*.14;if(Math.abs(target-pos[i])>.5)moving=true;
     const [,x,y]=pos[i]<=total?at(samp,pos[i]):at(bs[b]||[],pos[i]-total),g=gR.children[i];
     if(g){g.setAttribute('transform',`translate(${x},${y})`);g.style.opacity=h>2?1:0;const tx=g.querySelector('text');if(tx){const right=x>main.clientWidth/2;tx.setAttribute('x',right?-12:12);tx.setAttribute('text-anchor',right?'end':'start');tx.style.opacity=pos[i]>total?0:1;}}});
+  const shown=[];[...gR.children].forEach(g=>{const tx=g.querySelector('text');if(!tx)return;const m=(g.getAttribute('transform')||'').match(/translate\(([-\d.]+),([-\d.]+)\)/);if(!m)return;const x=+m[1],y=+m[2];const clash=shown.some(([a,b2])=>Math.abs(a-x)<46&&Math.abs(b2-y)<15);tx.style.visibility=clash?'hidden':'';if(!clash)shown.push([x,y]);});
   if(moving&&!rafR)rafR=requestAnimationFrame(()=>{rafR=0;tickRoad(false);});};
 
 /* ================= map (scrolly) ================= */
@@ -893,7 +978,23 @@ $('cols').addEventListener('click',e=>{const b=e.target.closest('.p');if(!b)retu
 const buildRecap=()=>{const np=by('네팔'),cut=s=>s.split(',')[0];const vn=RN.of('VN'),cn=RN.of('CN'),stay=k=>P4.find(q=>q.k===k).s;
   const items=[['np',[[`×${x2(mult(np))}`,rn(np)]],t('rc1')],['vn',[[`${W_WORK.vn.toFixed(1)}%`,vn],[`${W_WORK.cn.toFixed(1)}%`,cn]],cut(t('rc2'))],['cn',[[`${stay('vn').toFixed(1)}%`,vn],[`${stay('cn').toFixed(1)}%`,cn]],cut(t('rc3'))]];
   $('recap').innerHTML=items.map(([c,nums,lab])=>`<div style="--c:var(--${c})"><div class="pair">${nums.map(([v,n])=>`<span><b>${esc(v)}</b><i>${esc(n)}</i></span>`).join('')}</div><span>${esc(lab)}</span></div>`).join('');};
-const fillCh234=()=>{buildRecap();
+const buildGrp=()=>{const dot=k=>`<i class="gd" style="--c:var(--${k})"></i>`;$('grpnote').innerHTML=`<span class="gflow">${dot('mn')}${esc(RN.of('MN'))} + ${dot('np')}${esc(RN.of('NP'))} + … → ${dot('etc')}${esc(t('g_etc'))}</span> ${esc(p('grp_note'))}`;};
+const tbl=(cap,head,rows)=>`<table><caption>${esc(cap)}</caption><thead><tr>${head.map((h,i)=>`<th scope="col"${i?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td class="n">${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const pc=v=>v==null?'–':v[0].toFixed(1)+(v[1]?'*':'');
+const G4=['all','cn','vn','etc'],gh=()=>[p('th_item'),...G4.map(g=>g==='etc'?t('g_etc_l'):gname(g))];
+const buildTables=()=>{
+  $('tw_s1').innerHTML=tbl(p('tb_s1'),[p('th_country'),'2020','2025',p('th_x'),p('th_share')],[...top12.map(c=>[rn(c),f(c.t[0]),f(c.t[5]),'×'+x2(mult(c)),(c.t[5]/T['2025']*100).toFixed(1)+'%']),[t('g_all'),f(T['2020']),f(T['2025']),'×'+x2(T['2025']/T['2020']),'100%']]);
+  $('tw_c1').innerHTML=tbl(t('c1_t'),gh(),R1I.map(([ci,k])=>[t(k),...G4.map(g=>pc(K['001R'].rows[KR[g]][ci]))]))+tbl(p('tb_q5'),[p('th_item'),p('th_pts')],Q5.map(([k,v])=>[t('q5_'+k),String(v)]));
+  const M2=[['m_lang','006R',1],['m_work','009R',1],['m_par','014R',5],['m_job','014R',6],['m_sup','016R',2]];
+  $('tw_c2').innerHTML=tbl(p('tb_c2'),gh(),M2.map(([k,tb,ci])=>[p(k),...G4.map(g=>pc(K[tb].rows[KR[g]][ci]))]))+tbl(p('tb_q8'),[p('th_item'),p('th_mean')],Q8.map(([k,a])=>[t('q8_'+k),a.toFixed(2)]));
+  const hcount=Array(11).fill(0);S.forEach(r=>hcount[+r.q10]++);
+  $('tw_c3').innerHTML=tbl(t('rec_t')||p('th_rec'),[p('th_item'),...G4.map(g=>g==='etc'?t('g_etc_l'):gname(g))],[[p('th_rec'),...G4.map(g=>pc(K['022R'].rows[KR[g]][1]))]])
+    +tbl(p('tb_lik'),[p('th_item'),...[1,2,3,4,5].map(i=>t('lik'+i))],G4.map(g=>[g==='etc'?t('g_etc_l'):gname(g),...K['008R'].rows[KR[g]].slice(1).map(pc)]))
+    +tbl(p('tb_q10'),[p('th_score'),p('th_n2')],hcount.map((c,i)=>[String(i),String(c)]).filter(r=>r[1]!=='0'));
+  $('tw_c4').innerHTML=tbl(p('tb_018'),[p('th_item'),...G4.map(g=>g==='etc'?t('g_etc_l'):gname(g))],[[p('th_stay'),...G4.map(g=>pc(K['018R'].rows[KR[g]][1]))],...[2,3,5,6].map((ci,i)=>[t('cat'+(i+1)),...G4.map(g=>pc(K['018R'].rows[KR[g]][ci]))])])
+    +tbl(p('tb_020'),[p('th_item'),...G4.map(g=>g==='etc'?t('g_etc_l'):gname(g))],WI.map(([ci,k])=>[t(k),...G4.map(g=>pc(K['020R'].rows[KR[g]][ci]))]))
+    +tbl(p('tb_emp'),[p('th_country'),p('th_n2')],EMP.map(([a2,v])=>[RN.of(a2),f(v)]));};
+const fillCh234=()=>{buildRecap();buildGrp();buildTables();
   $('c2s0').textContent=p('c2s0',W_LANG);$('c2s1').textContent=p('c2s1',W_WORK);
   $('c2s2').textContent=p('c2s2',{cn:W_PAR.cn.toFixed(1),vn:W_PAR.vn.toFixed(1),vj:W_JOB.vn.toFixed(1),cj:W_JOB.cn.toFixed(1),cs:star('014R','cn',6)});$('c2s3').textContent=p('c2s3',W_SUP);
   $('c2s4').textContent=p('c2s4',{n:S.length,v:Q8[0][1].toFixed(1)});$('c2s4b').textContent=p('c2s4b');
@@ -937,6 +1038,7 @@ let sq=false;addEventListener('scroll',()=>{if(sq)return;sq=true;requestAnimatio
 let rz=0;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{setStageH();buildRoad();sizeHands();},120);}).observe(main);
 const pick=()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q==='ko'||q==='en')return q;try{const s=localStorage.getItem('lang2');if(s)return s}catch(e){}return (navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en';};
 apply(pick());
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>requestAnimationFrame(buildRoad));new MutationObserver(()=>requestAnimationFrame(buildRoad)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildRoad();sizeHands();});
 }
 </script>
