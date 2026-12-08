@@ -139,7 +139,7 @@ main{position:relative}
 .top10 li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding:4px 0}
 .top10 b{font-family:var(--df);font-weight:400;font-size:var(--t-xl);line-height:1}.top10 .v{font-variant-numeric:tabular-nums}
 .top10 small{color:var(--mute)}
-#bumpsvg polyline{transition:stroke-dashoffset 1100ms var(--ease-out) var(--d,0ms)}
+
 
 /* dot plot */
 .dc{transition:transform var(--dur-chart) var(--ease-out),opacity var(--dur-ui),r var(--dur-ui)}
@@ -297,6 +297,12 @@ html.boot .top,html.boot main{visibility:hidden}
 
 /* replay resets without visible rewind */
 .nt,.nt *{transition:none!important}
+
+/* rank chart as a running track */
+#bumpsvg .rib{transition:stroke-dashoffset 1300ms var(--ease-out) var(--d,0ms),opacity var(--dur-fast)}
+#bumpsvg .bpt,#bumpsvg .blab{transition:opacity var(--dur-fast)}
+#bumpsvg.hl .rib:not(.on){opacity:.12}#bumpsvg.hl .bpt:not(.on),#bumpsvg.hl .blab:not(.on){opacity:.25}
+#bumpsvg .bhit{cursor:pointer}
 </style>
 </head>
 <body>
@@ -514,7 +520,7 @@ html.boot .top,html.boot main{visibility:hidden}
 "meta_line": "법무부·KOSIS 공식 통계를 중심으로, 한국에 있는 유학생 11명에게 직접 물은 설문(2026.11.13~12.7)을 곁들였습니다.",
 "meta_link": "데이터와 방법 →",
 "dot_hint": "점을 누르면 값이 보입니다",
-"tap_hint": "점을 누르면 그해 순위와 인원이 보입니다.",
+"tap_hint": "레인 = 순위 · 띠 굵기 = 2025년 학생 수 · 띠나 점을 누르면 그해 순위와 인원이 보입니다.",
 "bump_tip": "{y}년 {r}위 · {v}명",
 "lik_tk": "다니는 대학에 만족하는 비율은 네 묶음 모두 80%가 넘습니다",
 "why_tk": "돌아가는 이유 1위: 중국은 ‘가족·친구’({cn}%), 베트남은 ‘본국의 좋은 일자리’({vn}%)",
@@ -619,7 +625,7 @@ html.boot .top,html.boot main{visibility:hidden}
 "meta_line": "Built on official statistics from the Ministry of Justice and KOSIS, with our own survey of 11 international students in Korea (13 Nov–7 Dec 2026).",
 "meta_link": "Data and methods →",
 "dot_hint": "Tap a dot to see its value",
-"tap_hint": "Tap a dot to see that year’s rank and count.",
+"tap_hint": "Lane = rank · band width = students in 2025 · tap a band or dot for that year’s rank and count.",
 "bump_tip": "{y}: #{r} · {v}",
 "lik_tk": "In every group more than 80% are satisfied with their university",
 "why_tk": "Top reason to go home: family for China ({cn}%), good jobs back home for Vietnam ({vn}%)",
@@ -810,20 +816,31 @@ scrolly($('sc1'),i=>mapState(i,false));
 /* ================= bump (top 8) ================= */
 const top8=C.filter(c=>c.iso).slice(0,8),rank=YRS.map((y,i)=>{const s=C.filter(c=>c.iso).slice().sort((a,b)=>b.t[i]-a.t[i]);return Object.fromEntries(s.map((c,j)=>[c.ko,j+1]));});
 const bsvg=$('bumpsvg'),bbox=$('bump');let bumpSeen=false,bumpAnim=false;
-const bumpGo=()=>{if(RM)return;bsvg.querySelectorAll('polyline').forEach(q=>{q.style.transition='none';q.style.strokeDashoffset=q.getTotalLength()+'px';void getComputedStyle(q).strokeDashoffset;q.style.transition='';q.style.strokeDashoffset='0px';});};
-const drawBump=()=>{const W=bbox.clientWidth;if(!W)return;bumpW=W;const H=W<500?300:340,L0=20,R=W<500?96:128,Tp=24,Bt=26,n=YRS.length,maxR=Math.max(8,...top8.flatMap(c=>rank.map(r=>r[c.ko])));
-  const X=i=>L0+i*(W-L0-R)/(n-1),Yr=r=>Tp+(r-1)*(H-Tp-Bt)/(maxR-1);
-  let o=YRS.map((y,i)=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${W<500&&i%2?'':y}</text>`).join('');
-  top8.slice().reverse().forEach((c,ci)=>{const k=fk(c),col=k?`var(--${k})`:'var(--etc)',pts=rank.map((r,i)=>[X(i),Yr(r[c.ko])]),nm=rn(c);
-    o+=`<polyline style="--d:${ci*70}ms" points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${k?3.5:2}" stroke-opacity="${k?1:.55}" stroke-linejoin="round"/>`+pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${k?5:3.5}" fill="${col}" stroke="var(--bg)" stroke-width="2" class="bpt" data-b="${esc(nm)}|${YRS[i]}|${rank[i][c.ko]}|${f(c.t[i])}"/><circle cx="${x}" cy="${y}" r="12" fill="transparent" class="bhit" data-b="${esc(nm)}|${YRS[i]}|${rank[i][c.ko]}|${f(c.t[i])}"/>`).join('')
-      +`<text x="${X(n-1)+14}" y="${Yr(rank[n-1][c.ko])+4}" font-size="${W<500?12:12}" font-weight="${k?700:400}" fill="var(--ink)">${esc(W<500&&nm.length>9?nm.slice(0,8)+'…':nm)}</text>`;});
-  const np=by('네팔'),mn=by('몽골');
-  const bx=X(n-1)-24,bt=Yr(4),bb2=Yr(5),bm=(bt+bb2)/2,hs=W<500?16:19,tx0=W<500?L0:bx-10;o+=`<g class="handg on">${W<500?'':`<path d="M${bx+6},${bt+3} q-6,0 -6,6 v${bb2-bt-12} q0,6 6,6" style="fill:none;stroke:var(--ink);stroke-width:1.8"/><path d="M${bx-6},${H+8} C${bx-8},${H-30} ${bx-12},${bm+24} ${bx-3},${bm+2}" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round"/>`}<text class="hand" x="${tx0}" y="${H+24}" font-size="${hs}" text-anchor="${W<500?'start':'end'}">${esc(p('hand_bump',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])}))}</text></g>`;
-  bsvg.setAttribute('viewBox',`0 0 ${W} ${H+30}`);bsvg.innerHTML=o;bsvg.setAttribute('aria-label',p('bump_h'));
-  bsvg.querySelectorAll('polyline').forEach(q=>{const l=q.getTotalLength();q.style.strokeDasharray=l+'px';q.style.strokeDashoffset=((bumpSeen&&!bumpAnim)||RM?0:l)+'px';});if(bumpAnim)bumpGo();};
+const bumpGo=()=>{if(RM)return;bsvg.querySelectorAll('.rib').forEach(q=>{q.style.transition='none';q.style.strokeDashoffset=q.getTotalLength()+'px';void getComputedStyle(q).strokeDashoffset;q.style.transition='';q.style.strokeDashoffset='0px';});};
+const drawBump=()=>{const W=bbox.clientWidth;if(!W)return;bumpW=W;const nar=W<500,n=YRS.length,maxR=Math.max(8,...top8.flatMap(c=>rank.map(r=>r[c.ko]))),H=nar?330:380,Lm=nar?22:30,R=nar?102:170,Tp=30,Bt=14;
+  const X=i=>Lm+10+i*(W-Lm-10-R)/(n-1),lh=(H-Tp-Bt)/maxR,Yr=r=>Tp+(r-.5)*lh,mx5=Math.max(...top8.map(c=>c.t[5])),wOf=c=>2.5+(nar?8:11)*Math.sqrt(c.t[5]/mx5);
+  let o=`<g class="lanes">`;
+  for(let r=1;r<=maxR;r++){const y=Tp+(r-1)*lh;o+=`<rect x="${Lm}" y="${y}" width="${X(n-1)-Lm+14}" height="${lh}" fill="var(--track)" fill-opacity="${r%2?.32:.12}"/><text x="${Lm/2}" y="${y+lh/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${r}</text>`;}
+  o+=`<line x1="${Lm}" x2="${X(n-1)+14}" y1="${Tp+maxR*lh}" y2="${Tp+maxR*lh}" stroke="var(--line)"/>`;
+  const fx=X(n-1)+6,sq=Math.max(4,lh/4);for(let r=0;r*sq<maxR*lh;r++)for(let c=0;c<2;c++)if((r+c)%2===0)o+=`<rect x="${fx+c*sq}" y="${Tp+r*sq}" width="${sq}" height="${Math.min(sq,Tp+maxR*lh-(Tp+r*sq))}" fill="var(--ink)" fill-opacity=".55"/>`;
+  o+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Tp}" y2="${Tp+maxR*lh}" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2"/>`;
+  o+=YRS.map((y,i)=>`<text x="${X(i)}" y="${Tp-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${nar&&i%2&&i!==n-1?'':y}</text>`).join('')+`</g>`;
+  const order=top8.slice().sort((a,b)=>(fk(a)?1:0)-(fk(b)?1:0));
+  order.forEach((c,ci)=>{const k=fk(c),col=k?`var(--${k})`:'var(--etc)',pts=rank.map((r,i)=>[X(i),Yr(r[c.ko])]),nm=rn(c).replace(/\s*\(.*\)/,''),w=wOf(c),id=c.iso;
+    let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],h=(x1-x0)*.5;d+=` C${x0+h},${y0} ${x1-h},${y1} ${x1},${y1}`;}
+    o+=`<path class="rib" data-k="${id}" style="--d:${ci*90}ms" d="${d}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-opacity="${k?.95:.5}" stroke-linecap="round"/>`;
+    o+=pts.map(([x,y],i)=>`<circle class="bpt" data-k="${id}" cx="${x}" cy="${y}" r="${k?3.2:2.4}" fill="var(--band,var(--bg))" stroke="${col}" stroke-width="1.5" data-b="${esc(nm)}|${YRS[i]}|${rank[i][c.ko]}|${f(c.t[i])}"/><circle cx="${x}" cy="${y}" r="12" fill="transparent" class="bhit" data-k="${id}" data-b="${esc(nm)}|${YRS[i]}|${rank[i][c.ko]}|${f(c.t[i])}"/>`).join('');
+    const ly=Yr(rank[n-1][c.ko]);o+=`<g class="blab" data-k="${id}"><text x="${fx+2*sq+8}" y="${ly+4}" font-size="${nar?12:13}" fill="var(--ink)"><tspan font-weight="${k?700:400}">${esc(nar&&nm.length>8?nm.slice(0,7)+'…':nm)}</tspan>${nar?'':`<tspan dx="6" font-size="12" fill="var(--mute)">${f(c.t[5])}</tspan>`}</text></g>`;});
+  const np=by('네팔'),mn=by('몽골'),bx=X(n-1)-16,bt=Yr(4),bb2=Yr(5),bm=(bt+bb2)/2,Hb=Tp+maxR*lh;
+  o+=`<g class="handg on">${nar?'':`<path d="M${bx+6},${bt+4} q-6,0 -6,6 v${bb2-bt-14} q0,6 6,6" style="fill:none;stroke:var(--ink);stroke-width:1.8"/><path d="M${bx-6},${Hb+14} C${bx-8},${Hb-20} ${bx-12},${bm+24} ${bx-3},${bm+2}" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round"/>`}<text class="hand" x="${nar?Lm:bx-10}" y="${Hb+30}" font-size="${nar?16:18}" text-anchor="${nar?'start':'end'}">${esc(p('hand_bump',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])}))}</text></g>`;
+  bsvg.setAttribute('viewBox',`0 0 ${W} ${Hb+40}`);bsvg.innerHTML=o;bsvg.setAttribute('aria-label',p('bump_h'));
+  bsvg.querySelectorAll('.rib').forEach(q=>{const l=q.getTotalLength();q.style.strokeDasharray=l+'px';q.style.strokeDashoffset=((bumpSeen&&!bumpAnim)||RM?0:l)+'px';});if(bumpAnim)bumpGo();};
+const bumpHL=k=>{bsvg.classList.toggle('hl',!!k);bsvg.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k));};
+bsvg.addEventListener('pointerover',e=>{const k=e.target.closest&&e.target.closest('[data-k]');bumpHL(k?k.dataset.k:null);});
+bsvg.addEventListener('pointerleave',()=>bumpHL(null));
 let bumpW=0;new ResizeObserver(()=>{if(bbox.clientWidth===bumpW)return;bumpW=bbox.clientWidth;drawBump();}).observe(bbox);
 bindTip(bsvg,$('tipb'),bbox,el=>{const d=el.dataset&&el.dataset.b;if(!d)return '';const [n,y,r,v]=d.split('|');return `<b>${n}</b><br>${esc(p('bump_tip',{y,r,v}))}`;},'.bpt');
-replay(bbox,()=>{bumpSeen=true;bumpAnim=true;setTimeout(()=>bumpAnim=false,2200);bumpGo();},()=>{bumpSeen=false;bsvg.querySelectorAll('polyline').forEach(q=>{q.style.transition='none';q.style.strokeDashoffset=q.getTotalLength()+'px';void getComputedStyle(q).strokeDashoffset;q.style.transition='';});});
+replay(bbox,()=>{bumpSeen=true;bumpAnim=true;setTimeout(()=>bumpAnim=false,2200);bumpGo();},()=>{bumpSeen=false;bsvg.querySelectorAll('.rib').forEach(q=>{q.style.transition='none';q.style.strokeDashoffset=q.getTotalLength()+'px';void getComputedStyle(q).strokeDashoffset;q.style.transition='';});});
 const buildTop=()=>{$('top10').innerHTML=C.slice(0,10).map((c,i)=>`<li><b style="color:var(--${fk(c)||'mute'})">${i+1}</b><span>${esc(rn(c))} <small>×${x2(mult(c))}</small></span><span class="v">${f(c.t[5])}</span></li>`).join('');
   const np=by('네팔'),mn=by('몽골');$('bump_p').textContent=p('bump_p',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])});};
 
