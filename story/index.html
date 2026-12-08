@@ -488,7 +488,8 @@ html.boot .top,html.boot main{visibility:hidden}
 "ppl_hint": "사람을 누르면 응답이 보입니다",
 "rse": "* 표시: 상대표준오차가 커서 해석에 주의가 필요한 값(KOSIS 표기). 막대가 흐린 것도 같은 뜻입니다.",
 "pet_note": "꽃잎 넓이 ∝ 비율 · 꽃잎을 누르면 값이 보입니다 · 흐린 꽃잎(*)은 상대표준오차가 큰 값",
-"iso_note": "사람 하나 = 졸업생 100명 (반올림). 정확한 수는 오른쪽 숫자입니다."
+"iso_note": "사람 하나 = 졸업생 100명 (반올림). 정확한 수는 오른쪽 숫자입니다.",
+"top_reason": "가장 큰 이유"
 },
 "en": {
 "doc_title": "Same Study, Different Speeds",
@@ -564,7 +565,8 @@ html.boot .top,html.boot main{visibility:hidden}
 "ppl_hint": "tap a person to see the answer",
 "rse": "* = high relative standard error in the KOSIS table; read with care. Faded bars mean the same.",
 "pet_note": "Petal area ∝ share · tap a petal for its value · faded petal (*) = high standard error",
-"iso_note": "One figure = 100 graduates (rounded). Exact counts on the right."
+"iso_note": "One figure = 100 graduates (rounded). Exact counts on the right.",
+"top_reason": "Top reason"
 }
 }</script>
 <script>{
@@ -847,15 +849,17 @@ const buildCh4=()=>{drawWhy();buildIso();
 const wbx=$('why');let whySeen=false;
 const whySvg=()=>{let s=wbx.querySelector('svg');if(!s){wbx.innerHTML='<div class="fig" style="position:relative"><svg id="whysvg" role="img"></svg><div class="tip" id="tipw"></div></div><div class="petkey" id="petkey"></div>';s=wbx.querySelector('svg');bindTip(s,$('tipw'),wbx.firstChild,el=>{const d=el.dataset&&el.dataset.w;if(!d)return '';const [g,r,v]=d.split('|');return `<b>${esc(g)}</b><br>${esc(r)}: ${esc(v)}`;});}return s;};
 const PA=[-90,0,90,180];
-const drawWhy=()=>{const svg=whySvg(),W=wbx.clientWidth;if(!W)return;const nar=W<520,cw=W/3,R=nar?Math.min(62,W*.4-48):Math.min(cw*.4,74),rh=2*R+56,cy0=R+26,H=nar?rh*3:cy0+R+52,mx=Math.max(...WG.flatMap(g=>WI.map(([ci])=>K['020R'].rows[KR[g]][ci][0])));
+const mctx=document.createElement('canvas').getContext('2d');
+const wrapW=(s,max,font)=>{mctx.font=font;const ws=s.split(' '),out=[];let cur='';ws.forEach(w=>{const tr=cur?cur+' '+w:w;if(mctx.measureText(tr).width>max&&cur){out.push(cur);cur=w;}else cur=tr;});if(cur)out.push(cur);return out;};
+const drawWhy=()=>{const svg=whySvg(),W=wbx.clientWidth;if(!W)return;const nar=W<520,cw=W/3,R=nar?Math.min(60,W*.17):Math.min(cw*.4,74),rh=2*R+50,cy0=R+26,H=nar?rh*3:cy0+R+52,mx=Math.max(...WG.flatMap(g=>WI.map(([ci])=>K['020R'].rows[KR[g]][ci][0])));
   let o='';
-  WG.forEach((g,gi)=>{const cx=nar?W*.62:cw*gi+cw/2,cy=nar?gi*rh+R+28:cy0,row=K['020R'].rows[KR[g]],gn=gname(g);
+  WG.forEach((g,gi)=>{const cx=nar?W-R-46:cw*gi+cw/2,cy=nar?gi*rh+R+28:cy0,row=K['020R'].rows[KR[g]],gn=gname(g);
     WI.forEach(([ci,k],pi)=>{const [v,st]=row[ci],L=R*Math.sqrt(v/mx),a=PA[pi]*Math.PI/180,w=L*.44,ex=cx+Math.cos(a)*L,ey=cy+Math.sin(a)*L,nx=-Math.sin(a)*w,ny=Math.cos(a)*w,m1x=cx+Math.cos(a)*L*.55,m1y=cy+Math.sin(a)*L*.55;
       const top=row.map((x,i)=>i).filter(i=>WI.some(([c])=>c===i)).reduce((b,i)=>row[i][0]>row[b][0]?i:b,WI[0][0])===ci;
       o+=`<path class="pt" data-w="${esc(gn)}|${esc(t(k))}|${v.toFixed(1)}%${st?'*':''}" tabindex="0" role="img" aria-label="${esc(gn)} · ${esc(t(k))} ${v.toFixed(1)}%" style="transform-origin:${cx}px ${cy}px;--d:${gi*160+pi*80}ms" d="M${cx},${cy} Q${(m1x+nx).toFixed(1)},${(m1y+ny).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} Q${(m1x-nx).toFixed(1)},${(m1y-ny).toFixed(1)} ${cx},${cy}Z" fill="var(--${g})" fill-opacity="${st?.32:top?.95:.6}" stroke="var(--band)" stroke-width="1.5"/>`;
       const tx=cx+Math.cos(a)*(L+13),ty=cy+Math.sin(a)*(L+13)+4;
       o+=`<text class="pv" style="--d:${gi*160+pi*80+350}ms" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${pi===1?'start':pi===3?'end':'middle'}" font-size="${W<520?11.5:12.5}" font-weight="${top?700:400}" fill="var(--ink)">${v.toFixed(1)}${st?'*':''}</text>`;});
-    o+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--band)" stroke="var(--${g})" stroke-width="2"/><text x="${nar?4:cx}" y="${nar?cy+5:cy+R+34}" text-anchor="${nar?'start':'middle'}" font-size="${nar?14:15}" font-weight="700" fill="var(--ink)">${esc(gn)}</text>`;});
+    o+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--band)" stroke="var(--${g})" stroke-width="2"/>${nar?(()=>{const bi=WI.reduce((b,x)=>row[x[0]][0]>row[b[0]][0]?x:b,WI[0]),Lw=R*Math.sqrt(row[WI[3][0]][0]/mx),avail=cx-Lw-13-34-6,ln=wrapW(t(bi[1])+' '+row[bi[0]][0].toFixed(1)+'%',avail,'700 13.5px '+getComputedStyle(document.body).fontFamily);return `<text x="4" y="${cy-14}" font-size="17" font-weight="700" fill="var(--ink)">${esc(gn)}</text><text x="4" y="${cy+6}" font-size="12" fill="var(--mute)">${esc(p('top_reason'))}</text>`+ln.map((q,i)=>`<text x="4" y="${cy+24+i*16}" font-size="13.5" font-weight="700" fill="var(--${g})">${esc(q)}</text>`).join('');})():`<text x="${cx}" y="${cy+R+34}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${esc(gn)}</text>`}`;});
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;svg.setAttribute('aria-label',$('why_tk').textContent);svg.classList.toggle('grown',whySeen||RM);
   $('petkey').innerHTML=WI.map(([ci,k],pi)=>`<span><svg viewBox="-9 -9 18 18" width="16" height="16" aria-hidden="true"><path d="M0,0 Q4,-5 0,-8 Q-4,-5 0,0Z" transform="rotate(${PA[pi]+90})" fill="var(--ink)" opacity=".7"/></svg>${esc(t(k))}</span>`).join('')+`<span class="hint">${esc(p('pet_note'))}</span>`;};
 let whyW=0;new ResizeObserver(()=>{if(wbx.clientWidth===whyW)return;whyW=wbx.clientWidth;drawWhy();}).observe(wbx);
