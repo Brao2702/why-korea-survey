@@ -306,6 +306,7 @@ html.boot .top,html.boot main{visibility:hidden}
 /* road swings to both sides at every width: reserve a lane on the right too */
 @media (max-width:1259px){.in,.scrolly{padding-right:calc(max(16px,env(safe-area-inset-right,0px)) + var(--roadw))}.pull{padding-inline:calc(var(--gut) + var(--roadw))}}
 @media (max-width:640px){:root{--roadw:24px;--gut:max(10px,env(safe-area-inset-left,0px))}.in,.scrolly{padding-right:calc(max(10px,env(safe-area-inset-right,0px)) + var(--roadw))}}
+.cross{height:clamp(150px,18vw,250px)}
 </style>
 </head>
 <body>
@@ -765,7 +766,7 @@ const headLen=()=>{const mr=main.getBoundingClientRect(),y=innerHeight*.58-mr.to
 const tickRoad=snap=>{const h=headLen();gS.querySelectorAll('.st').forEach((g,k)=>g.classList.toggle('hit',h>=stationL[k]));const gap=main.clientWidth<=640?16:26,mx=RUN[0].m;line.style.strokeDashoffset=total-Math.min(h,total);
   const over=Math.max(0,h-total);[...gF.children].forEach((pth,i)=>pth.style.strokeDashoffset=bl[i]-Math.min(over,bl[i]));[...gFL.children].forEach((g,i)=>g.style.opacity=over>bl[i]*.45?1:0);
   let moving=false,prev=Infinity;RUN.forEach((r,i)=>{let target=Math.max(0,h-gap*(mx-r.m)*1.6);if(i>0)target=Math.max(0,Math.min(target,prev-20));prev=target;const b=branchOf(r.k);target=Math.min(target,total+(bl[b]||0));
-    pos[i]=snap||RM?target:pos[i]+(target-pos[i])*.14;if(Math.abs(target-pos[i])>.5)moving=true;
+    if(snap||RM)pos[i]=target;else{const kf=.04+.011*(r.m-1.5),vmax=(main.clientWidth<=640?8:13)+r.m*1.4;pos[i]+=Math.max(-vmax,Math.min(vmax,(target-pos[i])*kf));}if(Math.abs(target-pos[i])>.5)moving=true;
     const [,x,y]=pos[i]<=total?at(samp,pos[i]):at(bs[b]||[],pos[i]-total),g=gR.children[i];
     if(g){g.setAttribute('transform',`translate(${x},${y})`);g.style.opacity=h>2?1:0;const tx=g.querySelector('text');if(tx){const right=x>main.clientWidth/2;tx.setAttribute('x',right?-12:12);tx.setAttribute('text-anchor',right?'end':'start');tx.style.opacity=pos[i]>total?0:1;}}});
   const shown=[];[...gR.children].forEach(g=>{const tx=g.querySelector('text');if(!tx)return;const m=(g.getAttribute('transform')||'').match(/translate\(([-\d.]+),([-\d.]+)\)/);if(!m)return;const x=+m[1],y=+m[2];const clash=shown.some(([a,b2])=>Math.abs(a-x)<46&&Math.abs(b2-y)<15);tx.style.visibility=clash?'hidden':'';if(!clash)shown.push([x,y]);});
