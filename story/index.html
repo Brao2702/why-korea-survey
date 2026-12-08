@@ -294,6 +294,9 @@ html.boot .top,html.boot main{visibility:hidden}
 .tw thead th{color:var(--mute);font-weight:500;font-size:var(--t-xs)}
 .tw .n{text-align:right}
 .tw tbody th{font-weight:500}
+
+/* replay resets without visible rewind */
+.nt,.nt *{transition:none!important}
 </style>
 </head>
 <body>
@@ -695,11 +698,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 /* ================= scrollytelling engine ================= */
 const scrollies=[];
 const scrolly=(root,onStep)=>{const steps=[...root.querySelectorAll('.step')],stage=root.querySelector('.stage'),o={cur:-1,set(i){if(i===o.cur)return;o.cur=i;steps.forEach((s,j)=>s.classList.toggle('on',j===i));onStep(i);},
-  check(){const rt=root.getBoundingClientRect();if(rt.top>innerHeight){if(o.cur>0)o.set(0);return;}if(rt.bottom<0)return;let k=0;if(innerWidth<=860){const sb=stage.getBoundingClientRect().bottom,mid=sb+(innerHeight-sb)/2;let bd=1e9;steps.forEach((s,j)=>{const c=(s.querySelector('p')||s).getBoundingClientRect(),d=Math.abs((c.top+c.bottom)/2-mid);if(d<bd){bd=d;k=j;}});}else{const line=innerHeight*.5;steps.forEach((s,j)=>{if(s.getBoundingClientRect().top<=line)k=j;});}o.set(k);}};
+  check(){const rt=root.getBoundingClientRect();if(rt.top>innerHeight){if(o.cur>0)o.set(0);o.cur=-1;return;}if(rt.bottom<0){o.cur=-1;return;}let k=0;if(innerWidth<=860){const sb=stage.getBoundingClientRect().bottom,mid=sb+(innerHeight-sb)/2;let bd=1e9;steps.forEach((s,j)=>{const c=(s.querySelector('p')||s).getBoundingClientRect(),d=Math.abs((c.top+c.bottom)/2-mid);if(d<bd){bd=d;k=j;}});}else{const line=innerHeight*.5;steps.forEach((s,j)=>{if(s.getBoundingClientRect().top<=line)k=j;});}o.set(k);}};
   scrollies.push(o);return o;};
 const checkScrollies=()=>scrollies.forEach(o=>o.check());
 const setStageH=()=>document.querySelectorAll('.stage').forEach(s=>{const f=s.querySelector('.fig');s.style.setProperty('--sh',Math.min(innerHeight-90,(f?f.offsetHeight:400)+70)+'px');});
 
+const replay=(el,play,reset,th=.3)=>{if(RM){play();return;}let on=false;new IntersectionObserver(es=>es.forEach(e=>{const big=e.intersectionRect.height>innerHeight*.45;if((e.intersectionRatio>=th||big)&&!on){on=true;play();}else if(!e.isIntersecting&&on){on=false;reset();}}),{threshold:[0,.1,.2,th,.5]}).observe(el);};
+const noAnim=(el,fn)=>{el.classList.add('nt');fn();void el.getBoundingClientRect();requestAnimationFrame(()=>el.classList.remove('nt'));};
 /* ================= hero race ================= */
 const MAXX=6.5,race=$('race');let ran=false;
 const buildRace=()=>{race.innerHTML=RUN.map(r=>`<div class="lane" style="--c:var(--${r.k})"><div class="nm">${esc(rn(r.c))}<small>${f(r.c.t[0])} → ${f(r.c.t[5])}</small></div><div class="trk"><div class="runner" data-x="${x2(r.m)}"><i></i><span class="x">×${ran?x2(r.m):'1.00'}</span></div></div></div>`).join('')
@@ -711,7 +716,7 @@ const place=anim=>(!anim&&racing)?0:race.querySelectorAll('.runner').forEach((el
   const st=now=>{const q=Math.min(1,Math.max(0,(now-t0)/1800));sp.textContent='×'+(1+(to-1)*ease(q)).toFixed(2);if(q<1)requestAnimationFrame(st);};requestAnimationFrame(st);});
 let racing=0;
 const run=()=>{ran=true;clearTimeout(racing);racing=setTimeout(()=>racing=0,2600);place(true);};
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){run();o.disconnect();}}),{threshold:.4}).observe(race);
+replay(race,run,()=>{ran=false;clearTimeout(racing);racing=0;race.querySelectorAll('.runner').forEach(el=>{el.style.transition='none';el.style.left='0px';el.classList.remove('flip');el.querySelector('.x').textContent='×1.00';});},.4);
 $('replay').addEventListener('click',run);new ResizeObserver(()=>place(false)).observe(race);
 
 /* ================= road: one path through the page, runners at its head, fork at the end ================= */
@@ -798,7 +803,7 @@ const mapState=(i,instant)=>{mapStep=i;const on={1:['VNM'],2:['CHN'],3:['MNG','N
   const to=i>=1&&i<=3&&ASIA?ASIA:FULL;instant?setVB(to):zoomTo(to);
   if(i===0&&!instant)countN();
   msvg.setAttribute('aria-label',[p('s1_h',{n:177}),$('s1'+'abcde'[i])?.textContent].join('. '));};
-let counted=false;const countN=()=>{const el=$('s1n');if(counted||RM){el.textContent=f(T['2025']);return;}counted=true;const t0=performance.now();const st=now=>{const q=Math.min(1,(now-t0)/1400);el.textContent=f(T['2025']*ease(q));if(q<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
+let counted=false,countRun=false;const countN=()=>{const el=$('s1n');if(RM){el.textContent=f(T['2025']);return;}if(countRun)return;countRun=true;counted=true;setTimeout(()=>countRun=false,1500);const t0=performance.now();const st=now=>{const q=Math.min(1,(now-t0)/1400);el.textContent=f(T['2025']*ease(q));if(q<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
 bindTip(msvg,$('maptip'),mbox,el=>{const c=el.dataset&&byIso[el.dataset.iso];if(!c)return '';return `<b>${esc(rn(c))}</b><br>${esc(t('tip_y',{y:2025,n:f(c.t[5])}))}<br>${esc(t('tip_y',{y:2020,n:f(c.t[0])}))}${c.t[0]?` · ×${x2(mult(c))}`:''}`;});
 scrolly($('sc1'),i=>mapState(i,false));
 
@@ -818,7 +823,7 @@ const drawBump=()=>{const W=bbox.clientWidth;if(!W)return;bumpW=W;const H=W<500?
   bsvg.querySelectorAll('polyline').forEach(q=>{const l=q.getTotalLength();q.style.strokeDasharray=l+'px';q.style.strokeDashoffset=((bumpSeen&&!bumpAnim)||RM?0:l)+'px';});if(bumpAnim)bumpGo();};
 let bumpW=0;new ResizeObserver(()=>{if(bbox.clientWidth===bumpW)return;bumpW=bbox.clientWidth;drawBump();}).observe(bbox);
 bindTip(bsvg,$('tipb'),bbox,el=>{const d=el.dataset&&el.dataset.b;if(!d)return '';const [n,y,r,v]=d.split('|');return `<b>${n}</b><br>${esc(p('bump_tip',{y,r,v}))}`;},'.bpt');
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){bumpSeen=true;bumpAnim=true;setTimeout(()=>bumpAnim=false,2200);bumpGo();o.disconnect();}}),{threshold:.3}).observe(bbox);
+replay(bbox,()=>{bumpSeen=true;bumpAnim=true;setTimeout(()=>bumpAnim=false,2200);bumpGo();},()=>{bumpSeen=false;bsvg.querySelectorAll('polyline').forEach(q=>{q.style.transition='none';q.style.strokeDashoffset=q.getTotalLength()+'px';void getComputedStyle(q).strokeDashoffset;q.style.transition='';});});
 const buildTop=()=>{$('top10').innerHTML=C.slice(0,10).map((c,i)=>`<li><b style="color:var(--${fk(c)||'mute'})">${i+1}</b><span>${esc(rn(c))} <small>×${x2(mult(c))}</small></span><span class="v">${f(c.t[5])}</span></li>`).join('');
   const np=by('네팔'),mn=by('몽골');$('bump_p').textContent=p('bump_p',{a:f(mn.t[0]-np.t[0]),b:f(mn.t[5]-np.t[5])});};
 
@@ -916,12 +921,12 @@ const c3State=(i,inst)=>{c3Step=i;const ax=$('rax');if(!ax)return;ax.style.opaci
   $('lg3').innerHTML=i===0?`<span><i style="--c:var(--ink)"></i>${esc(lang==='ko'?'추천함':'would recommend')}</span><span><i style="--c:var(--track)"></i>${esc(lang==='ko'?'추천하지 않음':'would not')}</span>`:[['s2','h_lo'],['s3','h_mid'],['s5','h_hi']].map(([c,k])=>`<span><i style="--c:var(--${c})"></i>${esc(t(k))}</span>`).join('');
   rsvg2.setAttribute('aria-label',i===0?p('c3s0',{v:RC.all,cn:RC.cn,vn:RC.vn,etc:RC.etc}):t('v3_n',{n:S.length}));
   if(i===0&&!inst)count3();};
-let c3c=false;const count3=()=>{const el=$('c3n');if(c3c||RM){el.textContent=RC.all.toFixed(1)+'%';return;}c3c=true;const t0=performance.now();const st=now=>{const q=Math.min(1,(now-t0)/1200);el.textContent=(RC.all*ease(q)).toFixed(1)+'%';if(q<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
+let c3c=false,c3run=false;const count3=()=>{const el=$('c3n');if(RM){el.textContent=RC.all.toFixed(1)+'%';return;}if(c3run)return;c3run=true;c3c=true;setTimeout(()=>c3run=false,1300);const t0=performance.now();const st=now=>{const q=Math.min(1,(now-t0)/1200);el.textContent=(RC.all*ease(q)).toFixed(1)+'%';if(q<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
 new ResizeObserver(drawRec).observe(rbox2);scrolly($('sc4'),i=>c3State(i,false));
 const LK=['var(--s5)','var(--s4)','var(--s2)','var(--s1)','var(--etc)'];
 const buildLik=()=>{$('lik').innerHTML=['all','cn','vn','etc'].map(g=>{const v=K['008R'].rows[KR[g]];return `<div class="lkr"><span>${esc(gname(g))}</span><span class="bar">${v.slice(1).map((x,i)=>`<i style="width:${x[0]}%;background:${LK[i]};transition-delay:${i*90}ms" title="${esc(t('lik'+(i+1)))} ${x[0]}%"></i>`).join('')}</span><span class="v">${(v[1][0]+v[2][0]).toFixed(1)}%</span></div>`;}).join('');
   $('liklg').innerHTML=[1,2,3,4,5].map(i=>`<span><i style="--c:${LK[i-1]}"></i>${esc(t('lik'+i))}</span>`).join('')+`<span>${esc(t('lik_r'))}</span>`;};
-reveal(document.querySelector('.lk2'),null,.3);
+{const lk=document.querySelector('.lk2');replay(lk,()=>lk.classList.add('is-visible'),()=>noAnim(lk,()=>lk.classList.remove('is-visible')),.3);}
 
 /* ================= chapter 4: the fork (Sankey crossfade) ================= */
 const CATS=[1,.65,.3,.15],POVS=['all','vn','cn','etc'];
@@ -967,12 +972,12 @@ const drawWhy=()=>{const svg=whySvg(),W=wbx.clientWidth;if(!W)return;const nar=W
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;svg.setAttribute('aria-label',$('why_tk').textContent);svg.classList.toggle('grown',whySeen||RM);rove(svg,'.pt');
   $('petkey').innerHTML=WI.map(([ci,k],pi)=>`<span><svg viewBox="-9 -9 18 18" width="16" height="16" aria-hidden="true"><path d="M0,0 Q4,-5 0,-8 Q-4,-5 0,0Z" transform="rotate(${PA[pi]+90})" fill="var(--ink)" opacity=".7"/></svg>${esc(t(k))}</span>`).join('')+`<span class="hint">${esc(p('pet_note'))}</span>`;};
 let whyW=0;new ResizeObserver(()=>{if(wbx.clientWidth===whyW)return;whyW=wbx.clientWidth;drawWhy();}).observe(wbx);
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){whySeen=true;const s=$('whysvg');if(s){void s.getBoundingClientRect();s.classList.add('grown');}o.disconnect();}}),{threshold:.35}).observe(wbx);
+replay(wbx,()=>{whySeen=true;const s=$('whysvg');if(s){void s.getBoundingClientRect();s.classList.add('grown');}},()=>{whySeen=false;const s=$('whysvg');if(s)noAnim(s,()=>s.classList.remove('grown'));},.3);
 const ebx=$('emp');let isoSeen=false;
 const buildIso=()=>{let n=0;ebx.innerHTML=EMP.map(([a2,v,k])=>{const c=Math.round(v/100);let s='';for(let i=0;i<c;i++,n++)s+=`<svg class="ic" style="--d:${Math.min(n*9,1100)}ms"><use href="#person"/></svg>`;
     return `<div class="isorow" style="--c:var(--${k})" role="img" aria-label="${esc(RN.of(a2))} ${f(v)}" title="${esc(RN.of(a2))} ${f(v)}"><div class="isoh"><span>${esc(RN.of(a2))}</span><b>${f(v)}</b></div><div class="isoic">${s}</div></div>`;}).join('')+`<p class="small hint">${esc(p('iso_note'))}</p>`;
   ebx.classList.toggle('on',isoSeen||RM);};
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){isoSeen=true;void ebx.offsetWidth;ebx.classList.add('on');o.disconnect();}}),{threshold:.3}).observe(ebx);
+replay(ebx,()=>{isoSeen=true;void ebx.offsetWidth;ebx.classList.add('on');},()=>{isoSeen=false;noAnim(ebx,()=>ebx.classList.remove('on'));},.3);
 const showPick=()=>{const el=$('pinfo');if(picked<0){el.textContent=t('pinfo0');return;}const r=S[picked];document.querySelectorAll('#cols .p').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===picked));el.textContent=t('resp',{c:RN.of(r.q1),a:t('an_'+r.q9)})+(r.q9_sure?' · '+t('sure',{n:r.q9_sure}):'');};
 $('cols').addEventListener('click',e=>{const b=e.target.closest('.p');if(!b)return;picked=+b.dataset.i;showPick();});
 const buildRecap=()=>{const np=by('네팔'),cut=s=>s.split(',')[0];const vn=RN.of('VN'),cn=RN.of('CN'),stay=k=>P4.find(q=>q.k===k).s;
