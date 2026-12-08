@@ -239,6 +239,26 @@ html.boot .top,html.boot main{visibility:hidden}
 .legend .hint,.hint{font-style:normal;color:var(--mute)}
 .dc,.bhit,#mapsvg path.c[data-iso]:not([data-iso=""]),#mapsvg circle[data-iso],#sk path.rb{cursor:pointer}
 #bump{position:relative}
+
+/* petal chart */
+#whysvg{width:100%;height:auto;display:block;overflow:visible}
+#whysvg .pt{transform-box:view-box;transform:scale(0);transition:transform 800ms var(--ease-out) var(--d,0ms),fill-opacity var(--dur-fast);cursor:pointer}
+#whysvg .pv{opacity:0;transition:opacity var(--dur-ui) var(--ease-out) var(--d,0ms)}
+#whysvg.grown .pt{transform:scale(1)}#whysvg.grown .pv{opacity:1}
+#whysvg .pt:hover,#whysvg .pt:focus{fill-opacity:1;outline:none}
+.petkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink);margin-top:8px}
+.petkey span{display:inline-flex;align-items:center;gap:4px}.petkey .hint{color:var(--mute);flex-basis:100%}
+/* isotype */
+.isorow{margin:0 0 14px}
+.isoh{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-bottom:4px}
+.isoh b{font-family:var(--df);font-weight:400;font-size:clamp(22px,2.4vw,28px)}html.nk .isoh b{font-family:var(--ff);font-weight:800}
+.isoic{display:flex;flex-wrap:wrap;gap:2px;color:var(--c)}
+.isoic .ic{width:12px;height:15px;opacity:0;transform:translateY(6px);transition:opacity 260ms var(--ease-out) var(--d,0ms),transform 260ms var(--ease-out) var(--d,0ms)}
+#emp.on .ic{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#whysvg .pt{transform:none}#whysvg .pv,.isoic .ic{opacity:1;transform:none}}
+
+@media (max-width:640px){.chead{flex-direction:column;align-items:flex-start;gap:6px}.chnum{font-size:72px}}
+.h2,.mega2,.statement{overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -466,7 +486,9 @@ html.boot .top,html.boot main{visibility:hidden}
 "emp_tk": "한국에서 일자리를 얻은 졸업생은 베트남이 가장 많습니다 ({n}명)",
 "ppl_tk": "우리 응답자 11명 중 ‘본국으로 귀국’을 고른 사람은 없었습니다",
 "ppl_hint": "사람을 누르면 응답이 보입니다",
-"rse": "* 표시: 상대표준오차가 커서 해석에 주의가 필요한 값(KOSIS 표기). 막대가 흐린 것도 같은 뜻입니다."
+"rse": "* 표시: 상대표준오차가 커서 해석에 주의가 필요한 값(KOSIS 표기). 막대가 흐린 것도 같은 뜻입니다.",
+"pet_note": "꽃잎 넓이 ∝ 비율 · 꽃잎을 누르면 값이 보입니다 · 흐린 꽃잎(*)은 상대표준오차가 큰 값",
+"iso_note": "사람 하나 = 졸업생 100명 (반올림). 정확한 수는 오른쪽 숫자입니다."
 },
 "en": {
 "doc_title": "Same Study, Different Speeds",
@@ -540,7 +562,9 @@ html.boot .top,html.boot main{visibility:hidden}
 "emp_tk": "Vietnam has the most graduates employed in Korea ({n})",
 "ppl_tk": "None of our 11 respondents chose to go home",
 "ppl_hint": "tap a person to see the answer",
-"rse": "* = high relative standard error in the KOSIS table; read with care. Faded bars mean the same."
+"rse": "* = high relative standard error in the KOSIS table; read with care. Faded bars mean the same.",
+"pet_note": "Petal area ∝ share · tap a petal for its value · faded petal (*) = high standard error",
+"iso_note": "One figure = 100 graduates (rounded). Exact counts on the right."
 }
 }</script>
 <script>{
@@ -714,7 +738,7 @@ const drawDots=()=>{const W=d1b.clientWidth;if(!W)return;const nar=W<560,lw=nar?
   // survey layer
   const mxp=Q5[0][1],bw=W-lw-60;o+=`<g class="dlay" id="dl2" style="opacity:0">`+`<text x="0" y="-8" font-size="13" font-weight="700" fill="var(--ink)">${esc(p('sv_title',{n:S.length}))}</text>`
     +Q5.map(([k,v],i)=>{const y=34+i*((H-50)/Q5.length),bh=Math.min(20,(H-50)/Q5.length-8);const sl=nar?wrap2(t('q5_'+k)):[t('q5_'+k)];return sl.map((q,j)=>`<text x="0" y="${y+bh*.75+(sl.length>1?(j?7:-7):0)}" font-size="${nar?12:14}" fill="var(--ink)">${esc(q)}</text>`).join('')+`<g class="bar"><rect x="${lw}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="var(--track)"/><rect class="fill" x="${lw}" y="${y}" width="0" data-w="${v/mxp*bw}" height="${bh}" rx="4" fill="${i===0?'var(--np)':'var(--etc)'}"/></g><text x="${lw+v/mxp*bw+8}" y="${y+bh*.75}" font-size="13" font-weight="700" fill="var(--ink)">${esc(t('pts',{n:v}))}</text>`;}).join('')
-    +`<g class="handg" id="a_sv"><path d="M${lw+bw*.36},${18} Q${lw+bw*.2},${16} ${lw+bw*.14},${32}"/><text class="hand" x="${lw+bw*.38}" y="${nar?6:22}" font-size="${nar?16:19}">${(nar?wrap2(p('hand_sv')):[p('hand_sv')]).map((q,j)=>`<tspan x="${lw+bw*.38}" dy="${j?17:0}">${esc(q)}</tspan>`).join('')}</text></g></g>`;
+    +`<g class="handg" id="a_sv">${nar?`<path d="M${W-60},${22} Q${W-70},${30} ${lw+bw*.9},${34}"/><text class="hand" x="${W-2}" y="${10}" font-size="15" text-anchor="end">${wrap2(p('hand_sv')).map((q,i)=>`<tspan x="${W-2}" dy="${i?15:0}">${esc(q)}</tspan>`).join('')}</text>`:`<path d="M${lw+bw*.36},${18} Q${lw+bw*.2},${16} ${lw+bw*.14},${32}"/><text class="hand" x="${lw+bw*.38}" y="22" font-size="19">${esc(p('hand_sv'))}</text>`}</g></g>`;
   d1.setAttribute('viewBox',`0 0 ${W} ${H}`);d1.innerHTML=o;c1State(c1Step,true);setStageH();};
 const dtf=(x,y,g,s)=>`translate(${x}px,${y}px)${g==='cn'?' rotate(45deg)':''} scale(${s})`;
 const c1State=(i,inst)=>{c1Step=i;const l1=$('dl1'),l2=$('dl2');if(!l1)return;
@@ -814,10 +838,33 @@ const setPov=(i,fade=true)=>{if(i===cur&&sk.querySelector('.layer')&&fade)return
 new ResizeObserver(()=>drawSk(false)).observe(skb);scrolly($('sc5'),i=>setPov(i,true));
 const WI=[[5,'why1'],[1,'why2'],[2,'why3'],[3,'why4']],EMP=[['VN',6495,'vn'],['CN',4597,'cn'],['UZ',1263,'etc']],AN=['kr_job','kr_study','third','unsure'],NK={VN:'vn',CN:'cn',MN:'mn',NP:'np'};
 let picked=-1;
-const buildCh4=()=>{$('why').innerHTML=WI.map(([ci,k])=>`<div class="whyh">${esc(t(k))}</div>`+WG.map(g=>{const v=K['020R'].rows[KR[g]][ci];return `<div class="hb"><span style="color:var(--mute)">${esc(gname(g))}</span><span class="b"><i style="width:${v[0]/50*100}%;background:var(--${g});opacity:${v[1]?.5:1}"></i></span><span class="v">${v[0].toFixed(1)}%${v[1]?'*':''}</span></div>`}).join('')).join('');
-  $('emp').innerHTML=EMP.map(([a2,v,k])=>`<div class="hb" style="grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em;font-size:15px"><span>${esc(RN.of(a2))}</span><span class="b" style="height:20px"><i style="width:${v/6495*100}%;background:var(--${k})"></i></span><span class="v">${f(v)}</span></div>`).join('');
+const buildCh4=()=>{drawWhy();buildIso();
+
   $('cols').innerHTML=AN.map(k=>`<div class="col">${esc(t('an_'+k))}<div class="ppl">${S.map((r,i)=>r.q9===k?`<button class="p" data-i="${i}" style="--c:var(--${NK[r.q1]})" aria-label="${esc(t('resp',{c:RN.of(r.q1),a:t('an_'+k)}))}"><svg><use href="#person"/></svg></button>`:'').join('')}</div></div>`).join('');
   $('vn').textContent=t('v4_n',{a:S.length,b:S.length});showPick();};
+
+/* ================= chapter 4: petal chart (reasons for going home) + isotype (graduates employed) ================= */
+const wbx=$('why');let whySeen=false;
+const whySvg=()=>{let s=wbx.querySelector('svg');if(!s){wbx.innerHTML='<div class="fig" style="position:relative"><svg id="whysvg" role="img"></svg><div class="tip" id="tipw"></div></div><div class="petkey" id="petkey"></div>';s=wbx.querySelector('svg');bindTip(s,$('tipw'),wbx.firstChild,el=>{const d=el.dataset&&el.dataset.w;if(!d)return '';const [g,r,v]=d.split('|');return `<b>${esc(g)}</b><br>${esc(r)}: ${esc(v)}`;});}return s;};
+const PA=[-90,0,90,180];
+const drawWhy=()=>{const svg=whySvg(),W=wbx.clientWidth;if(!W)return;const nar=W<520,cw=W/3,R=nar?Math.min(62,W*.4-48):Math.min(cw*.4,74),rh=2*R+56,cy0=R+26,H=nar?rh*3:cy0+R+52,mx=Math.max(...WG.flatMap(g=>WI.map(([ci])=>K['020R'].rows[KR[g]][ci][0])));
+  let o='';
+  WG.forEach((g,gi)=>{const cx=nar?W*.62:cw*gi+cw/2,cy=nar?gi*rh+R+28:cy0,row=K['020R'].rows[KR[g]],gn=gname(g);
+    WI.forEach(([ci,k],pi)=>{const [v,st]=row[ci],L=R*Math.sqrt(v/mx),a=PA[pi]*Math.PI/180,w=L*.44,ex=cx+Math.cos(a)*L,ey=cy+Math.sin(a)*L,nx=-Math.sin(a)*w,ny=Math.cos(a)*w,m1x=cx+Math.cos(a)*L*.55,m1y=cy+Math.sin(a)*L*.55;
+      const top=row.map((x,i)=>i).filter(i=>WI.some(([c])=>c===i)).reduce((b,i)=>row[i][0]>row[b][0]?i:b,WI[0][0])===ci;
+      o+=`<path class="pt" data-w="${esc(gn)}|${esc(t(k))}|${v.toFixed(1)}%${st?'*':''}" tabindex="0" role="img" aria-label="${esc(gn)} · ${esc(t(k))} ${v.toFixed(1)}%" style="transform-origin:${cx}px ${cy}px;--d:${gi*160+pi*80}ms" d="M${cx},${cy} Q${(m1x+nx).toFixed(1)},${(m1y+ny).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} Q${(m1x-nx).toFixed(1)},${(m1y-ny).toFixed(1)} ${cx},${cy}Z" fill="var(--${g})" fill-opacity="${st?.32:top?.95:.6}" stroke="var(--band)" stroke-width="1.5"/>`;
+      const tx=cx+Math.cos(a)*(L+13),ty=cy+Math.sin(a)*(L+13)+4;
+      o+=`<text class="pv" style="--d:${gi*160+pi*80+350}ms" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${pi===1?'start':pi===3?'end':'middle'}" font-size="${W<520?11.5:12.5}" font-weight="${top?700:400}" fill="var(--ink)">${v.toFixed(1)}${st?'*':''}</text>`;});
+    o+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--band)" stroke="var(--${g})" stroke-width="2"/><text x="${nar?4:cx}" y="${nar?cy+5:cy+R+34}" text-anchor="${nar?'start':'middle'}" font-size="${nar?14:15}" font-weight="700" fill="var(--ink)">${esc(gn)}</text>`;});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;svg.setAttribute('aria-label',$('why_tk').textContent);svg.classList.toggle('grown',whySeen||RM);
+  $('petkey').innerHTML=WI.map(([ci,k],pi)=>`<span><svg viewBox="-9 -9 18 18" width="16" height="16" aria-hidden="true"><path d="M0,0 Q4,-5 0,-8 Q-4,-5 0,0Z" transform="rotate(${PA[pi]+90})" fill="var(--ink)" opacity=".7"/></svg>${esc(t(k))}</span>`).join('')+`<span class="hint">${esc(p('pet_note'))}</span>`;};
+let whyW=0;new ResizeObserver(()=>{if(wbx.clientWidth===whyW)return;whyW=wbx.clientWidth;drawWhy();}).observe(wbx);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){whySeen=true;const s=$('whysvg');if(s){void s.getBoundingClientRect();s.classList.add('grown');}o.disconnect();}}),{threshold:.35}).observe(wbx);
+const ebx=$('emp');let isoSeen=false;
+const buildIso=()=>{let n=0;ebx.innerHTML=EMP.map(([a2,v,k])=>{const c=Math.round(v/100);let s='';for(let i=0;i<c;i++,n++)s+=`<svg class="ic" style="--d:${Math.min(n*9,1100)}ms"><use href="#person"/></svg>`;
+    return `<div class="isorow" style="--c:var(--${k})" role="img" aria-label="${esc(RN.of(a2))} ${f(v)}" title="${esc(RN.of(a2))} ${f(v)}"><div class="isoh"><span>${esc(RN.of(a2))}</span><b>${f(v)}</b></div><div class="isoic">${s}</div></div>`;}).join('')+`<p class="small hint">${esc(p('iso_note'))}</p>`;
+  ebx.classList.toggle('on',isoSeen||RM);};
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){isoSeen=true;void ebx.offsetWidth;ebx.classList.add('on');o.disconnect();}}),{threshold:.3}).observe(ebx);
 const showPick=()=>{const el=$('pinfo');if(picked<0){el.textContent=t('pinfo0');return;}const r=S[picked];document.querySelectorAll('#cols .p').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===picked));el.textContent=t('resp',{c:RN.of(r.q1),a:t('an_'+r.q9)})+(r.q9_sure?' · '+t('sure',{n:r.q9_sure}):'');};
 $('cols').addEventListener('click',e=>{const b=e.target.closest('.p');if(!b)return;picked=+b.dataset.i;showPick();});
 const fillCh234=()=>{
@@ -842,6 +889,7 @@ const lsw=[...document.querySelectorAll('.lsw button')];
 const openMethods=()=>{const d=$('methods');if(d)d.open=true;};document.querySelectorAll('a[href="#methods"]').forEach(a=>a.addEventListener('click',openMethods));if(location.hash==='#methods')openMethods();
 const fill=()=>{document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));document.querySelectorAll('[data-p]').forEach(el=>el.textContent=p(el.dataset.p));
   $('lead').textContent=t('lead',{a:f(T['2020']),b:f(T['2025'])});
+  document.querySelectorAll('[data-p="s1_h"]').forEach(e=>e.textContent=p('s1_h',{n:177}));
   const vn=by('베트남'),cn=by('중국'),mn=by('몽골'),np=by('네팔'),asia=top12.filter(c=>c.ct==='아시아').length;
   $('s1a').textContent=p('s1a',{n:f(T['2025']),k:177});$('s1n').textContent=counted||RM?f(T['2025']):'0';
   $('s1b').textContent=p('s1b',{n:f(vn.t[5]),p:(vn.t[5]/T['2025']*100).toFixed(1)});
