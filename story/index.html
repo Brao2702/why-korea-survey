@@ -1442,13 +1442,13 @@ const setPov=(i,fade=true)=>{if(i===cur&&sk.querySelector('.layer')&&fade)return
 new ResizeObserver(()=>drawSk(false)).observe(skb);scrolly($('sc5'),i=>setPov(i,true));
 const WI=[[5,'why1'],[1,'why2'],[2,'why3'],[3,'why4']],EMP=[['VN',6495,'vn'],['CN',4597,'cn'],['UZ',1263,'etc']],AN=['kr_job','kr_study','third','unsure'],NK={VN:'vn',CN:'cn',MN:'mn',NP:'np'};
 /* privacy: a nationality with only one respondent is shown as 'other nationality' so no single person can be singled out */
-const NCNT={};S.forEach(r=>NCNT[r.q1]=(NCNT[r.q1]||0)+1);const natSafe=c=>NCNT[c]>=2;const natCol=c=>natSafe(c)?`var(--${NK[c]||'etc'})`:'var(--etc)';const natName=c=>natSafe(c)?RN.of(c):(lang==='ko'?'기타 국적':'Other nationality');
+const NCNT={};S.forEach(r=>NCNT[r.q1]=(NCNT[r.q1]||0)+1);const natSafe=c=>NCNT[c]>=2;const natCol=c=>natSafe(c)?`var(--${NK[c]||'etc'})`:'var(--etc)';const natName=c=>natSafe(c)?RN.of(c):(lang==='ko'?'기타 국적':'another country');const natLeg=c=>natSafe(c)?RN.of(c):(lang==='ko'?'기타 국적':'Other nationality');
 let picked=-1;
 const buildCh4=()=>{drawWhy();buildIso();
 
   $('cols').innerHTML=AN.map(k=>`<div class="col">${esc(t('an_'+k))}<div class="ppl">${S.map((r,i)=>r.q9===k?`<button class="p" data-i="${i}" style="--c:${natCol(r.q1)}" aria-label="${esc(t('resp',{c:natName(r.q1),a:t('an_'+k)}))}"><svg><use href="#person"/></svg></button>`:'').join('')}</div></div>`).join('');
   $('vn').textContent=t('v4_n',{a:S.length,b:S.length});showPick();rove($('cols'),'.p');
-  const cnt={},cc={};S.forEach(r=>{const n=natName(r.q1);cnt[n]=(cnt[n]||0)+1;cc[n]=natCol(r.q1);});let lg=$('pplg');if(!lg){lg=document.createElement('div');lg.id='pplg';lg.className='legend';$('cols').before(lg);}
+  const cnt={},cc={};S.forEach(r=>{const n=natLeg(r.q1);cnt[n]=(cnt[n]||0)+1;cc[n]=natCol(r.q1);});let lg=$('pplg');if(!lg){lg=document.createElement('div');lg.id='pplg';lg.className='legend';$('cols').before(lg);}
   lg.innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span><i class="dot" style="--c:${cc[c]}"></i>${esc(c)} ${n}</span>`).join('');};
 
 /* ================= chapter 4: petal chart (reasons for going home) + isotype (graduates employed) ================= */
