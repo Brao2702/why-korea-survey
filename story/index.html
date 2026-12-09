@@ -705,6 +705,14 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
 @media (max-width:480px){.callout.moment.m-green.c47{grid-template-columns:minmax(0,1fr)}.c47grid{width:min(220px,70%)}}
 @media (prefers-reduced-motion:reduce){.c47grid i,.c47bars i::after{transition:none}}
 @media (max-width:480px){.callout.moment.m-green.c47{grid-template-columns:auto minmax(0,1fr);gap:18px 20px}.c47grid{width:min(124px,100%);gap:3.5px;justify-self:end}.c47 .cbig{font-size:84px!important}.c47who{font-size:12.5px}.c47bars div{grid-template-columns:4.2em minmax(0,1fr) 2.8em}}
+/* translations for English survey answers (ko only) */
+.qm{font-family:var(--nf);font-weight:800}
+.step .qtr2{margin:-2px 0 6px;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:3px solid rgba(217,79,122,.45);background:rgba(255,255,255,.6);border-radius:0 10px 10px 0;width:fit-content;max-width:100%}
+.step .qtr2 small{font:800 10.5px var(--nf);letter-spacing:.1em;color:#2F6FDB}
+.step .qtr2 span{font-size:var(--t-md);line-height:1.55;color:var(--ink)}
+.step .qtr2 span::before{content:"“";font-family:var(--nf);font-weight:800}.step .qtr2 span::after{content:"”";font-family:var(--nf);font-weight:800}
+.step .qtr2:has(span:empty){display:none}
+.step:not(.on) .qtr2{opacity:.38}
 </style>
 </head>
 <body>
@@ -832,7 +840,7 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
     <div class="steps">
       <div class="step" data-n="01 / 03" data-s="0"><p class="big" id="c3n">0%</p><p id="c3s0"></p><p class="small" data-p="dot1pct"></p></div>
       <div class="step" data-n="02 / 03" data-s="1"><p id="c3s1"></p></div>
-      <div class="step" data-n="03 / 03" data-s="2"><p id="c3s2"></p><p class="qline" lang="en" dir="ltr">“Korea has freedom.”</p><p class="small" id="qa1"></p><p class="qline" lang="en" dir="ltr">“I will tell them to study Korean before coming to Korea.”</p><p class="small" id="qa2"></p></div>
+      <div class="step" data-n="03 / 03" data-s="2"><p id="c3s2"></p><p class="qline" lang="en" dir="ltr"><span class="qm">“</span>Korea has freedom.<span class="qm">”</span></p><p class="qtr2"><small data-p="tr_l"></small><span data-p="qa1_tr"></span></p><p class="small" id="qa1"></p><p class="qline" lang="en" dir="ltr"><span class="qm">“</span>I will tell them to study Korean before coming to Korea.<span class="qm">”</span></p><p class="qtr2"><small data-p="tr_l"></small><span data-p="qa2_tr"></span></p><p class="small" id="qa2"></p></div>
     </div>
   </div>
   <div class="in">
@@ -1001,7 +1009,10 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
   "q7_trl": "영어로 받은 응답 · 우리말 번역",
   "c47_who": "네팔 유학생 100명 중 47명",
   "c47_np": "네팔",
-  "c47_mm": "미얀마"
+  "c47_mm": "미얀마",
+  "qa1_tr": "한국에는 자유가 있어요.",
+  "qa2_tr": "한국에 오기 전에 한국어를 공부하라고 말해 줄 거예요.",
+  "tr_l": "우리말 번역"
  },
  "en": {
   "doc_title": "Same Study, Different Speeds",
@@ -1111,7 +1122,10 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
   "q7_trl": "",
   "c47_who": "47 of every 100 Nepali students",
   "c47_np": "Nepal",
-  "c47_mm": "Myanmar"
+  "c47_mm": "Myanmar",
+  "qa1_tr": "",
+  "qa2_tr": "",
+  "tr_l": ""
  }
 }</script>
 <script>{
