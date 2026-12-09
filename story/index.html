@@ -678,6 +678,33 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
 .quote-block.moment .qcard{grid-row:1 / span 2;align-self:center}
 @media (max-width:760px){.qtr{grid-column:1}.quote-block.moment .qcard{grid-row:auto}}
 .qtr span::before{content:"“";font-family:var(--nf);font-weight:800}.qtr span::after{content:"”";font-family:var(--nf);font-weight:800}
+
+/* =====================================================================
+   47% CARD — number + 100-dot grid + comparison bars
+   ===================================================================== */
+.callout.moment.m-green.c47{grid-template-columns:auto auto minmax(0,1fr);gap:clamp(24px,3.6vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px);
+  background-color:#1E8F5E;background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.16),transparent 42%),radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);background-size:auto,18px 18px;overflow:hidden}
+.c47 .cbig{font-size:clamp(92px,10.5vw,160px)!important;font-weight:900!important;line-height:.9;letter-spacing:-.05em;display:flex;align-items:flex-start}
+.c47 .cbig span{font-size:.38em;margin:.12em 0 0 .06em;opacity:.9}
+.c47who{margin:10px 0 0;font:800 14px/1.4 var(--nf);color:#D9F2E5}
+.c47grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:clamp(150px,15vw,200px)}
+.c47grid i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);transform:scale(.7);transition:background 300ms,transform 500ms var(--ease-out);transition-delay:calc(var(--i) * 14ms + 300ms)}
+.c47.is-visible .c47grid i.on,html:not(.js) .c47grid i.on{background:#FFFFFF;transform:scale(1)}
+.c47.is-visible .c47grid i:not(.on){transform:scale(.82)}
+.c47h{font-family:var(--df)!important;font-weight:400!important;font-size:clamp(22px,2.2vw,30px);line-height:1.25;color:#FFFFFF;margin:0 0 10px;letter-spacing:-.01em}
+.c47txt>p{color:#E7F5EE;margin:0 0 14px;max-width:34em}
+.c47bars{display:grid;gap:8px;margin:4px 0 14px;max-width:420px}
+.c47bars div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font:800 13px var(--nf);color:#FFFFFF}
+.c47bars i{height:10px;border-radius:6px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.c47bars i::after{content:"";position:absolute;inset:0;width:calc(var(--v) * 1%);border-radius:6px;background:#FFFFFF;transform-origin:left;transform:scaleX(0);transition:transform 900ms var(--ease-out) 700ms}
+.c47bars div+div i::after{background:rgba(255,255,255,.62)}
+.c47.is-visible .c47bars i::after,html:not(.js) .c47bars i::after{transform:none}
+.c47bars b{text-align:right;font-variant-numeric:tabular-nums}
+.c47 .src{color:#CBEBD9!important;font-size:12px}
+@media (max-width:900px){.callout.moment.m-green.c47{grid-template-columns:auto minmax(0,1fr)}.c47txt{grid-column:1 / -1}}
+@media (max-width:480px){.callout.moment.m-green.c47{grid-template-columns:minmax(0,1fr)}.c47grid{width:min(220px,70%)}}
+@media (prefers-reduced-motion:reduce){.c47grid i,.c47bars i::after{transition:none}}
+@media (max-width:480px){.callout.moment.m-green.c47{grid-template-columns:auto minmax(0,1fr);gap:18px 20px}.c47grid{width:min(124px,100%);gap:3.5px;justify-self:end}.c47 .cbig{font-size:84px!important}.c47who{font-size:12.5px}.c47bars div{grid-template-columns:4.2em minmax(0,1fr) 2.8em}}
 </style>
 </head>
 <body>
@@ -786,7 +813,13 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
     </div>
   </div>
   <div class="in"><p class="src"><span data-i="src_c2"></span> <span data-p="rse"></span></p><details class="tbl" id="tb_c2"><summary data-p="tbl_sum"></summary><div class="tw" id="tw_c2"></div></details>
-    <div class="callout moment m-green" data-reveal="scale"><div class="cbig">47<span>%</span></div><div><p class="handline" data-p="c47_hand"></p><p data-i="call47"></p><p class="src" data-i="src47"></p></div></div>
+    <div class="callout moment m-green c47" data-reveal="scale">
+      <div class="c47num"><div class="cbig">47<span>%</span></div><p class="c47who" data-p="c47_who"></p></div>
+      <div class="c47grid" id="c47grid" aria-hidden="true"></div>
+      <div class="c47txt"><h3 class="c47h" data-p="c47_hand"></h3><p data-i="call47"></p>
+        <div class="c47bars"><div><span data-p="c47_np"></span><i style="--v:47"></i><b>47%</b></div><div><span data-p="c47_mm"></span><i style="--v:40"></i><b>40%</b></div></div>
+        <p class="src" data-i="src47"></p></div>
+    </div>
     <p class="statement" data-reveal id="ins2"></p><p class="stmt-b" data-reveal style="--reveal-delay:150ms" data-i="ins2_b"></p></div>
 </section>
 
@@ -965,7 +998,10 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
   "m_job": "생활비: 한국 아르바이트",
   "m_sup": "받고 싶은 지원: 수업료 감면",
   "q7_tr": "더 저렴했거든요.",
-  "q7_trl": "영어로 받은 응답 · 우리말 번역"
+  "q7_trl": "영어로 받은 응답 · 우리말 번역",
+  "c47_who": "네팔 유학생 100명 중 47명",
+  "c47_np": "네팔",
+  "c47_mm": "미얀마"
  },
  "en": {
   "doc_title": "Same Study, Different Speeds",
@@ -1072,7 +1108,10 @@ mark.hl{color:inherit;background:linear-gradient(transparent 58%,#FFC9D6 58%,#FF
   "m_job": "Living money: part-time work in Korea",
   "m_sup": "Support wanted: tuition cut",
   "q7_tr": "",
-  "q7_trl": ""
+  "q7_trl": "",
+  "c47_who": "47 of every 100 Nepali students",
+  "c47_np": "Nepal",
+  "c47_mm": "Myanmar"
  }
 }</script>
 <script>{
@@ -1531,6 +1570,7 @@ const countMetrics=on=>$('metrics').querySelectorAll('b').forEach((b,i)=>on?setT
 $('metrics').addEventListener('click',e=>{const m=e.target.closest('.metric');if(!m)return;e.preventDefault();const st=m.dataset.st,steps=$('sc2').querySelectorAll('.step'),tg=steps[st?+st:1];
   scrollTo({top:tg.getBoundingClientRect().top+scrollY-innerHeight*.3,behavior:RM?'auto':'smooth'});});
 lsw.forEach(b=>b.addEventListener('click',v4fill));
+{const g=$('c47grid');if(g)g.innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<47?'on':''}" style="--i:${i}"></i>`).join('');}
 document.documentElement.classList.add('js');v4fill();Motion.refresh();
 Motion.watch($('metrics'),countMetrics);
 Motion.watch($('heromet'),v=>{if(v)animateNumber($('m-total'),T['2025'],{from:0,duration:1400});});
